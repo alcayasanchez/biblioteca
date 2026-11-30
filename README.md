@@ -60,6 +60,9 @@ biblioteca/
 │   ├── romeo-y-julieta/    # Ficha: guía interactiva
 │   │   ├── index.html
 │   │   └── romeo-y-julieta.pdf        # PDF publicado (dominio público)
+│   ├── rimas-y-leyendas/  # Ficha: guía interactiva
+│   │   ├── index.html
+│   │   └── rimas_y_leyendas.pdf      # PDF publicado (dominio público)
 │   └── _plantilla/         # Plantilla para fichas nuevas
 │       └── index.html
 └── README.md
@@ -70,6 +73,7 @@ biblioteca/
 - *El mito de Sísifo*, de Albert Camus: PDF publicado con autorización confirmada de su titular.
 - *Don Quijote de la Mancha*, de Miguel de Cervantes: dominio público; texto de Project Gutenberg (ebook n.º 2000).
 - *Bodas de sangre*, de Federico García Lorca: dominio público en España; texto de Wikisource.
+- *Rimas y leyendas*, de Gustavo Adolfo Bécquer: el autor murió en 1870, de modo que sus derechos económicos expiraron en España en 1951. El PDF procede de la transcripción de Wikisource de la edición de Fernando Fe (1885) y reúne 76 rimas y 19 leyendas; se respetan sus derechos morales de paternidad e integridad.
 - *La Ilíada*, de Homero: PDF publicado con autorización de distribución confirmada por el usuario. No se considera automáticamente de dominio público; cualquier redistribución debe respetar esa autorización.
 - *El arte de la guerra*, de Sun Tzu: clásico antiguo; el PDF publicado es la edición digital de la Biblioteca Virtual Omegalfa (enero de 2018), que declara expresamente «Texto de libre difusión».
 - *El extranjero*, de Albert Camus: novela protegida por derechos de autor (Camus murió en 1960). El PDF se publica con autorización confirmada del titular de los derechos de distribución, igual que *El mito de Sísifo*.
@@ -99,7 +103,7 @@ Abre `index.html` con doble clic. Para publicarla en GitHub Pages: `Settings →
 5. Comprueba que la ficha abre y que aparece en el catálogo.
 6. Antes de publicar un texto, confirma que es de dominio público o que tienes autorización de distribución, y anótalo aquí y en la sección «Derechos de los textos publicados».
 
-Las fichas de *El mito de Sísifo*, *Don Quijote de la Mancha*, *Bodas de sangre*, *La Ilíada*, *El arte de la guerra*, *El extranjero*, *Crimen y castigo*, *1984*, *Los hermanos Karamázov*, *Cien años de soledad*, *El conde de Montecristo*, *La Divina Comedia*, *Meditaciones*, *El príncipe*, *Hamlet* y *Romeo y Julieta* son autosuficientes (CSS y JS incluidos), así que puedes copiar cualquiera como base si quieres una guía más elaborada.
+Las fichas de *El mito de Sísifo*, *Don Quijote de la Mancha*, *Bodas de sangre*, *La Ilíada*, *El arte de la guerra*, *El extranjero*, *Crimen y castigo*, *1984*, *Los hermanos Karamázov*, *Cien años de soledad*, *El conde de Montecristo*, *La Divina Comedia*, *Meditaciones*, *El príncipe*, *Hamlet*, *Romeo y Julieta* y *Rimas y leyendas* son autosuficientes (CSS y JS incluidos), así que puedes copiar cualquiera como base si quieres una guía más elaborada.
 
 ## Publicar cambios
 

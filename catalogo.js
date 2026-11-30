@@ -296,5 +296,23 @@ window.CATALOGO = [
     pdfLabel: "Abrir PDF ↗",
     pdfNota: "Castellano · 148 páginas · traducción de Marcelino Menéndez Pelayo, edición de Elejandría (1881); dominio público",
     destacado: true
+  },
+  {
+    id: "rimas-y-leyendas",
+    titulo: "Rimas y leyendas",
+    autor: "Gustavo Adolfo Bécquer",
+    anio: "1871",
+    genero: "Poesía y relato",
+    tipo: "Guía interactiva",
+    descripcion: "76 rimas, 19 leyendas, símbolos, contexto y texto completo de la edición de 1885.",
+    resumen: "Bécquer convierte la poesía en conversación y el relato en prodigio: 76 rimas de amor y desengaño y 19 leyendas donde Toledo, la luna y la muerte hacen visible lo invisible.",
+    etiquetas: ["Romanticismo", "Poesía", "Dominio público"],
+    portada: "🪶",
+    color: ["#2f6470", "#b2894e"],
+    ruta: "libros/rimas-y-leyendas/index.html",
+    pdf: "libros/rimas-y-leyendas/rimas_y_leyendas.pdf",
+    pdfLabel: "Abrir PDF ↗",
+    pdfNota: "Castellano · 290 páginas · Wikisource, dominio público",
+    destacado: true
   }
 ];
