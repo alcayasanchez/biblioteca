@@ -63,6 +63,9 @@ biblioteca/
 │   ├── rimas-y-leyendas/  # Ficha: guía interactiva
 │   │   ├── index.html
 │   │   └── rimas_y_leyendas.pdf      # PDF publicado (dominio público)
+│   ├── la-casa-de-bernarda-alba/ # Ficha: guía interactiva
+│   │   ├── index.html
+│   │   └── la_casa_de_bernarda_alba.pdf # PDF publicado (dominio público)
 │   └── _plantilla/         # Plantilla para fichas nuevas
 │       └── index.html
 └── README.md
@@ -87,6 +90,7 @@ biblioteca/
 - *El príncipe*, de Nicolás Maquiavelo: obra escrita en 1513 y publicada en 1532 (el autor murió en 1527), de dominio público. El PDF usa la traducción castellana de Antonio Zozaya (1859-1943), también de dominio público, y procede de la edición digital de la Imprenta Nacional de Costa Rica de 2019, que declara «Fuente: Wikisource»; por tanto puede difundirse sin autorización adicional.
 - *Hamlet*, de William Shakespeare: tragedia publicada en 1602 (el autor murió en 1616), de dominio público. El PDF usa la traducción de Leandro Fernández de Moratín (1760-1828) para Casa Editorial Maucci y procede de Elejandría, que declara este libro electrónico libre de restricciones de derechos de autor en España; por tanto puede difundirse sin autorización adicional.
 - *Romeo y Julieta*, de William Shakespeare: tragedia publicada en 1597 (el autor murió en 1616), de dominio público. El PDF usa la traducción de Marcelino Menéndez Pelayo (1856-1912), publicada en Barcelona en 1881, y procede de Elejandría, que declara este libro electrónico libre de restricciones de derechos de autor en España; por tanto puede difundirse sin autorización adicional.
+- *La casa de Bernarda Alba*, de Federico García Lorca: drama escrito en 1936 (el autor murió ese año), de dominio público en España desde 2017. El PDF se tomó de un archivo local en `~/Descargas` (`la-casa-de-bernarda-alba.pdf`, 50 páginas), contiene solo los tres actos del texto —sin prólogo ni notas añadidas— y sus metadatos atribuyen la transcripción a Vicente Llop Díaz-Cano (2002). Al no incorporar material accesorio protegido, puede publicarse sin autorización adicional; se respetan los derechos morales de paternidad e integridad.
 
 Las guías interactivas son elaboraciones originales: contienen resúmenes propios, análisis y citas breves, no una copia de las obras.
 
@@ -103,7 +107,7 @@ Abre `index.html` con doble clic. Para publicarla en GitHub Pages: `Settings →
 5. Comprueba que la ficha abre y que aparece en el catálogo.
 6. Antes de publicar un texto, confirma que es de dominio público o que tienes autorización de distribución, y anótalo aquí y en la sección «Derechos de los textos publicados».
 
-Las fichas de *El mito de Sísifo*, *Don Quijote de la Mancha*, *Bodas de sangre*, *La Ilíada*, *El arte de la guerra*, *El extranjero*, *Crimen y castigo*, *1984*, *Los hermanos Karamázov*, *Cien años de soledad*, *El conde de Montecristo*, *La Divina Comedia*, *Meditaciones*, *El príncipe*, *Hamlet*, *Romeo y Julieta* y *Rimas y leyendas* son autosuficientes (CSS y JS incluidos), así que puedes copiar cualquiera como base si quieres una guía más elaborada.
+Las fichas de *El mito de Sísifo*, *Don Quijote de la Mancha*, *Bodas de sangre*, *La Ilíada*, *El arte de la guerra*, *El extranjero*, *Crimen y castigo*, *1984*, *Los hermanos Karamázov*, *Cien años de soledad*, *El conde de Montecristo*, *La Divina Comedia*, *Meditaciones*, *El príncipe*, *Hamlet*, *Romeo y Julieta*, *Rimas y leyendas* y *La casa de Bernarda Alba* son autosuficientes (CSS y JS incluidos), así que puedes copiar cualquiera como base si quieres una guía más elaborada.
 
 ## Publicar cambios
 

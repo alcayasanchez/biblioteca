@@ -314,5 +314,23 @@ window.CATALOGO = [
     pdfLabel: "Abrir PDF ↗",
     pdfNota: "Castellano · 290 páginas · Wikisource, dominio público",
     destacado: true
+  },
+  {
+    id: "la-casa-de-bernarda-alba",
+    titulo: "La casa de Bernarda Alba",
+    autor: "Federico García Lorca",
+    anio: "1936",
+    genero: "Teatro",
+    tipo: "Guía interactiva",
+    descripcion: "Los tres actos, los personajes, los símbolos del encierro, el contexto y el texto completo del drama lorquiano.",
+    resumen: "Tras enviudar, Bernarda encierra a sus cinco hijas ocho años bajo un luto sin fisuras. Pepe el Romano ronda la casa y desata los celos entre hermanas: el deseo y la honra chocan hasta que un disparo y un silencio definitivo convierten la casa en una cárcel.",
+    etiquetas: ["Tragedia rural", "Lorca", "Dominio público"],
+    portada: "🚪",
+    color: ["#4b2432", "#a16455"],
+    ruta: "libros/la-casa-de-bernarda-alba/index.html",
+    pdf: "libros/la-casa-de-bernarda-alba/la_casa_de_bernarda_alba.pdf",
+    pdfLabel: "Abrir PDF ↗",
+    pdfNota: "Castellano · 50 páginas · drama de dominio público en España",
+    destacado: true
   }
 ];
