@@ -422,5 +422,23 @@ window.CATALOGO = [
     pdfLabel: "Abrir PDF ↗",
     pdfNota: "Castellano · 260 páginas · edición sin traductor identificado; difusión autorizada en esta biblioteca",
     destacado: true
+  },
+  {
+    id: "cumbres-borrascosas",
+    titulo: "Cumbres borrascosas",
+    autor: "Emily Brontë",
+    anio: "1847",
+    genero: "Novela",
+    tipo: "Guía interactiva",
+    descripcion: "Los 34 capítulos en cinco bloques, los personajes de las dos generaciones, los temas, el contexto y notas personales.",
+    resumen: "Lockwood llega a la Granja de los Tordos y conoce a Heathcliff, el dueño de Cumbres Borrascosas. Nelly Dean le cuenta el pasado de las dos familias: el amor de Catherine y Heathcliff, la venganza que destruye a la primera generación y los hijos que heredan sus casas, sus nombres y sus heridas.",
+    etiquetas: ["Clásico inglés", "Novela gótica", "Autorizada"],
+    portada: "🌪️",
+    color: ["#5b4b6e", "#8a6a3f"],
+    ruta: "libros/cumbres-borrascosas/index.html",
+    pdf: "libros/cumbres-borrascosas/cumbres_borrascosas.pdf",
+    pdfLabel: "Abrir PDF ↗",
+    pdfNota: "Castellano · 229 páginas · edición sin traductor identificado; difusión autorizada en esta biblioteca",
+    destacado: true
   }
 ];
