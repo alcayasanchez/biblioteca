@@ -332,5 +332,23 @@ window.CATALOGO = [
     pdfLabel: "Abrir PDF ↗",
     pdfNota: "Castellano · 50 páginas · drama de dominio público en España",
     destacado: true
+  },
+  {
+    id: "el-coran",
+    titulo: "El Corán",
+    autor: "Revelación islámica",
+    anio: "siglo VII d. C.",
+    genero: "Escritura sagrada",
+    tipo: "Guía interactiva",
+    descripcion: "Las 114 suras explicadas con rutas de lectura, conceptos, contexto y notas personales, además del PDF con la versión castellana de Julio Cortés.",
+    resumen: "El «Corán» significa «la recitación». Surge de las revelaciones transmitidas a Muhammad a lo largo de veintitrés años y se organiza en 114 suras de desigual extensión. Esta guía abre con Al-Fátihah, recorre los grandes bloques y explica cómo leer un texto sagrado que no avanza como una novela.",
+    etiquetas: ["Islam", "Revelación", "Autorizada"],
+    portada: "📖",
+    color: ["#1d6b64", "#a5823b"],
+    ruta: "libros/el-coran/index.html",
+    pdf: "libros/el-coran/el_sagrado_coran.pdf",
+    pdfLabel: "Abrir PDF ↗",
+    pdfNota: "Castellano · 294 páginas · versión de Julio Cortés; difusión autorizada en esta biblioteca",
+    destacado: true
   }
 ];

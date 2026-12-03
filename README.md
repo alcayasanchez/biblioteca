@@ -66,6 +66,9 @@ biblioteca/
 │   ├── la-casa-de-bernarda-alba/ # Ficha: guía interactiva
 │   │   ├── index.html
 │   │   └── la_casa_de_bernarda_alba.pdf # PDF publicado (dominio público)
+│   ├── el-coran/           # Ficha: guía interactiva
+│   │   ├── index.html
+│   │   └── el_sagrado_coran.pdf    # PDF publicado (difusión autorizada)
 │   └── _plantilla/         # Plantilla para fichas nuevas
 │       └── index.html
 └── README.md
@@ -91,6 +94,7 @@ biblioteca/
 - *Hamlet*, de William Shakespeare: tragedia publicada en 1602 (el autor murió en 1616), de dominio público. El PDF usa la traducción de Leandro Fernández de Moratín (1760-1828) para Casa Editorial Maucci y procede de Elejandría, que declara este libro electrónico libre de restricciones de derechos de autor en España; por tanto puede difundirse sin autorización adicional.
 - *Romeo y Julieta*, de William Shakespeare: tragedia publicada en 1597 (el autor murió en 1616), de dominio público. El PDF usa la traducción de Marcelino Menéndez Pelayo (1856-1912), publicada en Barcelona en 1881, y procede de Elejandría, que declara este libro electrónico libre de restricciones de derechos de autor en España; por tanto puede difundirse sin autorización adicional.
 - *La casa de Bernarda Alba*, de Federico García Lorca: drama escrito en 1936 (el autor murió ese año), de dominio público en España desde 2017. El PDF se tomó de un archivo local en `~/Descargas` (`la-casa-de-bernarda-alba.pdf`, 50 páginas), contiene solo los tres actos del texto —sin prólogo ni notas añadidas— y sus metadatos atribuyen la transcripción a Vicente Llop Díaz-Cano (2002). Al no incorporar material accesorio protegido, puede publicarse sin autorización adicional; se respetan los derechos morales de paternidad e integridad.
+- *El Corán*: el texto coránico es antiguo, pero el PDF procede de `~/Descargas/el_sagrado_coran.pdf` (294 páginas) y usa la **versión castellana de Julio Cortés** (1912-1994) en la edición electrónica de la Biblioteca Islámica «Fátimah Az-Zahra» (San Salvador, 2005; revisada en 2012). Esa traducción sigue protegida en España y en la Unión Europea y el documento no incluye licencia de redistribución; se publica aquí únicamente con la autorización confirmada explícitamente por el usuario para esta biblioteca. Se conservan la atribución al traductor y a la editorial, y se respetan los derechos morales de paternidad e integridad.
 
 Las guías interactivas son elaboraciones originales: contienen resúmenes propios, análisis y citas breves, no una copia de las obras.
 
@@ -107,7 +111,7 @@ Abre `index.html` con doble clic. Para publicarla en GitHub Pages: `Settings →
 5. Comprueba que la ficha abre y que aparece en el catálogo.
 6. Antes de publicar un texto, confirma que es de dominio público o que tienes autorización de distribución, y anótalo aquí y en la sección «Derechos de los textos publicados».
 
-Las fichas de *El mito de Sísifo*, *Don Quijote de la Mancha*, *Bodas de sangre*, *La Ilíada*, *El arte de la guerra*, *El extranjero*, *Crimen y castigo*, *1984*, *Los hermanos Karamázov*, *Cien años de soledad*, *El conde de Montecristo*, *La Divina Comedia*, *Meditaciones*, *El príncipe*, *Hamlet*, *Romeo y Julieta*, *Rimas y leyendas* y *La casa de Bernarda Alba* son autosuficientes (CSS y JS incluidos), así que puedes copiar cualquiera como base si quieres una guía más elaborada.
+Las fichas de *El mito de Sísifo*, *Don Quijote de la Mancha*, *Bodas de sangre*, *La Ilíada*, *El arte de la guerra*, *El extranjero*, *Crimen y castigo*, *1984*, *Los hermanos Karamázov*, *Cien años de soledad*, *El conde de Montecristo*, *La Divina Comedia*, *Meditaciones*, *El príncipe*, *Hamlet*, *Romeo y Julieta*, *Rimas y leyendas*, *La casa de Bernarda Alba* y *El Corán* son autosuficientes (CSS y JS incluidos), así que puedes copiar cualquiera como base si quieres una guía más elaborada.
 
 ## Publicar cambios
 
