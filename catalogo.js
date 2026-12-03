@@ -368,5 +368,23 @@ window.CATALOGO = [
     pdfLabel: "Abrir PDF ↗",
     pdfNota: "Castellano · 301 páginas · traducción de Ana Guelbenzu; difusión autorizada en esta biblioteca",
     destacado: true
+  },
+  {
+    id: "la-odisea",
+    titulo: "La Odisea",
+    autor: "Homero",
+    anio: "siglo VIII a. C.",
+    genero: "Épica",
+    tipo: "Guía interactiva",
+    descripcion: "Los 24 cantos agrupados en cinco bloques, personajes, monstruos, conceptos, contexto y notas personales.",
+    resumen: "Odiseo vuelve a Ítaca diez años después de Troya, pero el regreso se complica entre dioses, naufragios y criaturas mitológicas. Mientras su hijo Telémaco busca noticias y Penélope resiste en el palacio, el héroe tendrá que recuperar su casa con inteligencia, paciencia y una identidad que ya no todos reconocen.",
+    etiquetas: ["Épica clásica", "Viaje", "Autorizada"],
+    portada: "⛵",
+    color: ["#2b6370", "#a2763a"],
+    ruta: "libros/la-odisea/index.html",
+    pdf: "libros/la-odisea/odisea.pdf",
+    pdfLabel: "Abrir PDF ↗",
+    pdfNota: "Castellano · 557 páginas · edición digital ILCE; difusión autorizada en esta biblioteca",
+    destacado: true
   }
 ];
