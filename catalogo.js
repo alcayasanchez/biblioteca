@@ -386,5 +386,23 @@ window.CATALOGO = [
     pdfLabel: "Abrir PDF ↗",
     pdfNota: "Castellano · 557 páginas · edición digital ILCE; difusión autorizada en esta biblioteca",
     destacado: true
+  },
+  {
+    id: "macbeth",
+    titulo: "Macbeth",
+    autor: "William Shakespeare",
+    anio: "1606",
+    genero: "Teatro",
+    tipo: "Guía interactiva",
+    descripcion: "Los cinco actos y 27 escenas, los personajes, los símbolos del poder y la culpa, el contexto histórico y notas personales.",
+    resumen: "Tres brujas anuncian a Macbeth que será rey y la ambición lo empuja a matar a Duncan. Desde entonces, cada crimen intenta asegurar el anterior: el trono se vuelve una trampa de sospechas, fantasmas y una culpa que ni Lady Macbeth puede borrar.",
+    etiquetas: ["Tragedia", "Shakespeare", "Autorizada"],
+    portada: "👑",
+    color: ["#315b49", "#a87935"],
+    ruta: "libros/macbeth/index.html",
+    pdf: "libros/macbeth/macbeth.pdf",
+    pdfLabel: "Abrir PDF ↗",
+    pdfNota: "Castellano · 57 páginas · edición sin traductor identificado; difusión autorizada en esta biblioteca",
+    destacado: true
   }
 ];

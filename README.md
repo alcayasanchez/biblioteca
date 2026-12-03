@@ -75,6 +75,9 @@ biblioteca/
 │   ├── la-odisea/          # Ficha: guía interactiva
 │   │   ├── index.html
 │   │   └── odisea.pdf              # PDF publicado (difusión autorizada)
+│   ├── macbeth/            # Ficha: guía interactiva
+│   │   ├── index.html
+│   │   └── macbeth.pdf             # PDF publicado (difusión autorizada)
 │   └── _plantilla/         # Plantilla para fichas nuevas
 │       └── index.html
 └── README.md
@@ -103,6 +106,7 @@ biblioteca/
 - *El Corán*: el texto coránico es antiguo, pero el PDF procede de `~/Descargas/el_sagrado_coran.pdf` (294 páginas) y usa la **versión castellana de Julio Cortés** (1912-1994) en la edición electrónica de la Biblioteca Islámica «Fátimah Az-Zahra» (San Salvador, 2005; revisada en 2012). Esa traducción sigue protegida en España y en la Unión Europea y el documento no incluye licencia de redistribución; se publica aquí únicamente con la autorización confirmada explícitamente por el usuario para esta biblioteca. Se conservan la atribución al traductor y a la editorial, y se respetan los derechos morales de paternidad e integridad.
 - *Mindhunter. Cazador de mentes*, de John Douglas y Mark Olshaker: obra publicada en 1995 (*Mindhunter: Inside the FBI Elite Serial Crime Unit*), todavía protegida por derechos de autor. El PDF procede de `~/Descargas/Mindhunter. Cazador de mentes - John Douglas.pdf` (301 páginas) y corresponde a una edición electrónica con traducción de Ana Guelbenzu y preparación de Titivillus/Lectulandia (2018); no incluye licencia de redistribución. Se publica aquí únicamente con la autorización confirmada explícitamente por el usuario para esta biblioteca. Se conservan autores, título, traducción y atribución.
 - *La Odisea*, de Homero: el poema es de dominio público, pero el PDF de 557 páginas procede de `~/Descargas/Odisea.pdf`, una edición digital de la Biblioteca Digital del ILCE (2013). Su aviso final indica: «Material autorizado sólo para consulta con fines educativos, culturales y no lucrativos, con la obligación de citar invariablemente como fuente de la información la expresión “Edición digital. Derechos Reservados. Biblioteca Digital © Instituto Latinoamericano de la Comunicación Educativa ILCE”». Se publica aquí únicamente con la autorización confirmada explícitamente por el usuario para esta biblioteca, conservando la fuente y la advertencia de uso educativo y no lucrativo.
+- *Macbeth*, de William Shakespeare: el texto original está en dominio público, pero el PDF de 57 páginas procede de `~/Descargas/Willam Shakespeare  Macbeth.pdf`, una edición electrónica de 2019 generada con Calibre que no indica traductor, editorial ni licencia de redistribución. La traducción castellana no está identificada y no se presume libre; se publica aquí únicamente con la autorización confirmada explícitamente por el usuario para esta biblioteca. Se conserva la atribución a Shakespeare y se recomienda añadir el crédito de la traducción si se identifica.
 
 Las guías interactivas son elaboraciones originales: contienen resúmenes propios, análisis y citas breves, no una copia de las obras.
 
@@ -119,7 +123,7 @@ Abre `index.html` con doble clic. Para publicarla en GitHub Pages: `Settings →
 5. Comprueba que la ficha abre y que aparece en el catálogo.
 6. Antes de publicar un texto, confirma que es de dominio público o que tienes autorización de distribución, y anótalo aquí y en la sección «Derechos de los textos publicados».
 
-Las fichas de *El mito de Sísifo*, *Don Quijote de la Mancha*, *Bodas de sangre*, *La Ilíada*, *El arte de la guerra*, *El extranjero*, *Crimen y castigo*, *1984*, *Los hermanos Karamázov*, *Cien años de soledad*, *El conde de Montecristo*, *La Divina Comedia*, *Meditaciones*, *El príncipe*, *Hamlet*, *Romeo y Julieta*, *Rimas y leyendas*, *La casa de Bernarda Alba*, *El Corán*, *Mindhunter. Cazador de mentes* y *La Odisea* son autosuficientes (CSS y JS incluidos), así que puedes copiar cualquiera como base si quieres una guía más elaborada.
+Las fichas de *El mito de Sísifo*, *Don Quijote de la Mancha*, *Bodas de sangre*, *La Ilíada*, *El arte de la guerra*, *El extranjero*, *Crimen y castigo*, *1984*, *Los hermanos Karamázov*, *Cien años de soledad*, *El conde de Montecristo*, *La Divina Comedia*, *Meditaciones*, *El príncipe*, *Hamlet*, *Romeo y Julieta*, *Rimas y leyendas*, *La casa de Bernarda Alba*, *El Corán*, *Mindhunter. Cazador de mentes*, *La Odisea* y *Macbeth* son autosuficientes (CSS y JS incluidos), así que puedes copiar cualquiera como base si quieres una guía más elaborada.
 
 ## Publicar cambios
 
