@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mindhunter · Biblioteca digital</title>
+<meta name="description" content="Guía interactiva de Mindhunter, de John Douglas y Mark Olshaker: estructura de los 19 capítulos, método de perfilado, casos, conceptos, contexto y notas sobre el texto completo.">
+<style>
+  :root{
+    --bg:#f1f3f4; --bg2:#e0e6ea; --card:#fbfcfd; --ink:#202a31; --muted:#63727b;
+    --accent:#285b7a; --accent2:#a67634; --line:#d3dde2; --shadow:0 10px 30px rgba(30,60,80,.10);
+    --radius:16px; --max:1080px;
+  }
+  [data-theme="dark"]{
+    --bg:#151a1e; --bg2:#20282e; --card:#242e34; --ink:#e9f0f3; --muted:#a9bcc6;
+    --accent:#78b3d1; --accent2:#d0a968; --line:#394851; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:92px}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif; line-height:1.7;
+    transition:background .25s,color .25s}
+  h1,h2,h3,.ui{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  h2{font-size:1.9rem; line-height:1.2; margin:0 0 .6rem}
+  h3{margin:.2rem 0 .5rem; font-size:1.05rem}
+  p{margin:.7rem 0}
+  a{color:var(--accent)}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 1.2rem}
+  .eyebrow{font-family:system-ui,sans-serif; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--accent2); font-weight:700}
+
+  #barra-progreso{position:fixed; top:0; left:0; height:4px; width:0; background:linear-gradient(90deg,var(--accent),var(--accent2)); z-index:100; transition:width .1s linear}
+
+  header.hero{position:relative; overflow:hidden; background:linear-gradient(160deg,var(--bg2),var(--bg) 65%); border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:2rem; align-items:center; padding:4.4rem 0 3.2rem}
+  .hero h1{font-size:clamp(2.3rem,5.5vw,4rem); line-height:1.03; margin:.4rem 0 .8rem; letter-spacing:-.03em}
+  .hero h1 em{color:var(--accent); font-style:normal}
+  .hero .lead{font-size:1.15rem; max-width:46ch; color:var(--muted)}
+  .botones{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.6rem}
+  button,.btn{font:inherit; cursor:pointer; border-radius:999px; border:1px solid var(--line); padding:.55rem 1.05rem; background:var(--card); color:var(--ink); font-size:.9rem; text-decoration:none; display:inline-block; transition:transform .15s,border-color .15s}
+  button:hover,.btn:hover{transform:translateY(-2px); border-color:var(--accent)}
+  button.primary,.btn.primary{background:var(--accent); color:#fff; border-color:var(--accent)}
+  [data-theme="dark"] button.primary,[data-theme="dark"] .btn.primary{color:#151a1e}
+  .lienzo-marco{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:.8rem}
+  canvas{display:block; width:100%; height:auto; border-radius:10px}
+  .lienzo-controles{display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-top:.55rem}
+  .lienzo-controles small{color:var(--muted); font-family:system-ui,sans-serif}
+
+  .aviso{margin:1.6rem 0 0; padding:.9rem 1.1rem; border-left:4px solid var(--accent2); background:var(--card); border-radius:0 12px 12px 0; font-size:.92rem; color:var(--muted)}
+
+  nav.barra{position:sticky; top:0; z-index:50; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  nav.barra ul{display:flex; gap:.25rem; list-style:none; margin:0; padding:.55rem 0; overflow-x:auto; scrollbar-width:none}
+  nav.barra ul::-webkit-scrollbar{display:none}
+  nav.barra a{white-space:nowrap; text-decoration:none; color:var(--muted); font-family:system-ui,sans-serif; font-size:.85rem; padding:.45rem .75rem; border-radius:999px}
+  nav.barra a:hover,nav.barra a.activo{background:var(--card); color:var(--accent)}
+
+  section{padding:4rem 0 1rem}
+  section+section{border-top:1px solid var(--line)}
+  .cabecera-seccion{margin-bottom:1.8rem}
+  .cabecera-seccion p{color:var(--muted); max-width:70ch}
+  .rejilla{display:grid; gap:1rem}
+  .cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:850px){.hero-grid,.cols-2,.cols-3,.cols-4{grid-template-columns:1fr}}
+  @media(min-width:851px) and (max-width:1050px){.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  .tarjeta{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:1.3rem; box-shadow:var(--shadow)}
+  .tarjeta.num{position:relative; overflow:hidden}
+  .tarjeta.num .numero{font-family:system-ui,sans-serif; font-size:3.2rem; font-weight:800; line-height:1; color:var(--accent); opacity:.18; position:absolute; right:1rem; top:.6rem}
+  .tarjeta p{font-size:.93rem; color:var(--muted); margin-bottom:0}
+  .etiqueta{display:inline-block; font-family:system-ui,sans-serif; font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; font-weight:700; color:var(--accent2); margin-bottom:.4rem}
+  .concepto{text-align:center}
+  .concepto .icono{font-size:2.2rem; display:block; margin-bottom:.3rem}
+
+  details.cap{background:var(--card); border:1px solid var(--line); border-radius:14px; margin-bottom:.8rem; overflow:hidden}
+  details.cap summary{cursor:pointer; list-style:none; padding:1.1rem 1.2rem; display:flex; align-items:center; gap:.9rem; font-family:system-ui,sans-serif; font-weight:650}
+  details.cap summary::-webkit-details-marker{display:none}
+  details.cap summary::after{content:"＋"; margin-left:auto; color:var(--accent); font-size:1.2rem}
+  details.cap[open] summary::after{content:"－"}
+  details.cap summary .cifra{background:var(--accent); color:#fff; border-radius:8px; min-width:2rem; height:2rem; display:grid; place-items:center; font-size:.85rem}
+  [data-theme="dark"] details.cap summary .cifra{color:#151a1e}
+  .cuerpo-cap{padding:0 1.2rem 1.3rem}
+  .cuerpo-cap ul{padding-left:1.2rem}
+  .cuerpo-cap li{margin:.35rem 0}
+  .frase{border-left:3px solid var(--accent2); padding:.4rem 0 .4rem 1rem; margin:1.1rem 0; font-style:italic; color:var(--muted)}
+
+  .chip{border:1px solid var(--line); background:var(--card); border-radius:999px; padding:.5rem 1rem; cursor:pointer; font-family:system-ui,sans-serif; font-size:.87rem}
+  .chip:hover,.chip.activo{border-color:var(--accent); color:var(--accent)}
+  #definicion{margin-top:1rem; min-height:8.5rem}
+  #definicion h3{color:var(--accent); font-size:1.2rem}
+
+  .cita-hero{text-align:center; padding:2.5rem 1.5rem; border-radius:var(--radius); background:linear-gradient(145deg,var(--card),var(--bg2)); border:1px solid var(--line)}
+  .cita-hero blockquote{font-size:clamp(1.5rem,3.5vw,2.3rem); line-height:1.3; margin:0; font-style:italic}
+  .cita-hero .autor{font-family:system-ui,sans-serif; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-top:1.2rem}
+
+  .timeline{position:relative; padding-left:1.8rem; margin-top:1.5rem}
+  .timeline::before{content:""; position:absolute; left:.4rem; top:.4rem; bottom:.4rem; width:2px; background:var(--line)}
+  .hito{position:relative; margin-bottom:1.4rem}
+  .hito::before{content:""; position:absolute; left:-1.58rem; top:.6rem; width:12px; height:12px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--bg)}
+  .hito strong{font-family:system-ui,sans-serif; color:var(--accent)}
+  .hito p{margin:.15rem 0; color:var(--muted); font-size:.93rem}
+
+  textarea{width:100%; min-height:190px; resize:vertical; padding:1rem; border-radius:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-family:Georgia,serif; font-size:1rem; line-height:1.6}
+  .guardado{font-family:system-ui,sans-serif; font-size:.8rem; color:var(--muted); min-height:1.2rem}
+
+  footer{padding:3rem 0 4rem; color:var(--muted); font-size:.88rem; border-top:1px solid var(--line); margin-top:3rem}
+  footer a{color:var(--accent)}
+  .progreso-leido{font-family:system-ui,sans-serif; font-size:.85rem; color:var(--muted); margin-top:.8rem}
+  .check-leido{display:flex; gap:.5rem; align-items:center; font-family:system-ui,sans-serif; font-size:.85rem; color:var(--muted); margin-top:1rem; cursor:pointer}
+
+  @media print{nav.barra,.botones,.lienzo-marco,#notas,#barra-progreso{display:none!important} section{padding:1.5rem 0;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="barra-progreso" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">No ficción · Criminología · 1995</span>
+      <h1><em>Mindhunter</em></h1>
+      <p class="lead">Guía interactiva para leer el clásico de John Douglas y Mark Olshaker: cómo nació el perfilado criminal en el FBI, qué cambió en la investigación y qué límites tiene la mirada del «cazador de mentes».</p>
+      <div class="botones">
+        <a class="btn" href="../../index.html">← Biblioteca</a>
+        <a class="btn primary ui" href="mindhunter.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+        <a class="btn ui" href="#intro">Empezar la lectura ↓</a>
+        <button id="tema" aria-label="Cambiar tema">◐ Modo noche</button>
+        <button id="imprimir" aria-label="Imprimir documento">⎙ Imprimir</button>
+      </div>
+      <p class="aviso"><strong>Aviso de contenido:</strong> el libro aborda homicidios y violencia extrema. Esta guía resume ideas y estructura sin reproducir escenas gráficas. El PDF se publica con la autorización confirmada del usuario para esta biblioteca.</p>
+    </div>
+    <div class="lienzo-marco">
+      <canvas id="escena" width="640" height="420" role="img" aria-label="Animación de un tablero de casos con una lupa que recorre notas y conexiones"></canvas>
+      <div class="lienzo-controles">
+        <small>«Ponte en el lugar del cazador» · capítulo 1</small>
+        <button id="animacion">❚❚ Pausar</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="barra" aria-label="Navegación por secciones">
+  <div class="wrap">
+    <ul>
+      <li><a href="#intro">El libro</a></li>
+      <li><a href="#estructura">Estructura</a></li>
+      <li><a href="#personas">Personas</a></li>
+      <li><a href="#rutas">Rutas de lectura</a></li>
+      <li><a href="#conceptos">Conceptos</a></li>
+      <li><a href="#cita">Cita</a></li>
+      <li><a href="#contexto">Contexto</a></li>
+      <li><a href="#texto">Texto completo</a></li>
+      <li><a href="mindhunter.pdf" target="_blank" rel="noopener">PDF ↗</a></li>
+      <li><a href="#notas">Mis notas</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="intro">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">01 · El punto de partida</span>
+    <h2>Una memoria de agente, no un manual</h2>
+    <p><em>Mindhunter</em> se publicó en 1995. John Douglas cuenta en primera persona su trabajo en el FBI; Mark Olshaker ordena y escribe esa experiencia para el lector. El libro alterna memoria profesional, formación de agentes, entrevistas con presos y casos reales. Su tesis es sencilla y discutida: para entender ciertos crímenes hay que reconstruir cómo piensa quien los cometió, sin convertir esa reconstrucción en una justificación.</p>
+  </div>
+  <div class="rejilla cols-2">
+    <article class="tarjeta">
+      <span class="etiqueta"> Tema central</span>
+      <h3>El perfil como hipótesis</h3>
+      <p>Douglas describe el perfil criminal como una inferencia provisional a partir de la escena, la víctima y el comportamiento observado. No sustituye la prueba ni garantiza una detención: orienta la investigación y ayuda a priorizar pistas.</p>
+    </article>
+    <article class="tarjeta">
+      <span class="etiqueta">Lectura crítica</span>
+      <h3>Método y límites</h3>
+      <p>El texto celebra el cambio que supuso la Ciencia del Comportamiento, pero también deja ver los costes: sobrecarga de casos, presión mediática, desgaste personal y el riesgo de que una hipótesis se vuelva certeza.</p>
+    </article>
+  </div>
+  <p class="frase">Conviene leer los casos como ejemplos de razonamiento investigativo, no como entretenimiento moroso ni como descripción de técnicas que deban imitarse.</p>
+</section>
+
+<section id="estructura">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">02 · Mapa de la obra</span>
+    <h2>Prólogo, 19 capítulos y material final</h2>
+    <p>El prólogo arranca con el desastre físico de Douglas en 1983 y salta atrás para explicar cómo llegó hasta ahí. Los capítulos avanzan entre infancia, formación, creación de la unidad y casos concretos. Cierran unas notas y una sección fotográfica.</p>
+  </div>
+  <div class="rejilla cols-4">
+    <article class="tarjeta num"><span class="numero">19</span><span class="etiqueta">Capítulos</span><h3>De la mente del asesino al dragón</h3><p>Los títulos funcionan como etiquetas de problemas: observación, aprendizaje, método, casos y límites.</p></article>
+    <article class="tarjeta num"><span class="numero">1970s</span><span class="etiqueta">Origen</span><h3>De Detroit a Quantico</h3><p>El libro sitúa el cambio en la transición del trabajo callejero a la formación especializada en la Academia del FBI.</p></article>
+    <article class="tarjeta num"><span class="numero">150</span><span class="etiqueta">Casos</span><h3>El coste del método</h3><p>Douglas llega a gestionar más de ciento cincuenta casos abiertos a la vez; esa carga explica gran parte del prólogo.</p></article>
+    <article class="tarjeta num"><span class="numero">3</span><span class="etiqueta">Apéndice</span><h3>Notas e imágenes</h3><p>Al final aparecen notas de traducción y una galería de fotografías de agentes, entrevistas y casos citados.</p><label class="check-leido"><input type="checkbox" id="check-general"> He repasado la estructura</label></article>
+  </div>
+  <div class="progreso-leido" id="progreso-leido">Progreso: 0 de 6 apartados</div>
+</section>
+
+<section id="personas">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">03 · Quiénes hablan</span>
+    <h2>Voces del libro</h2>
+    <p>No es una novela con personajes ficticios: son agentes, colaboradores y víctimas reales. Estas cuatro fichas sitúan a quienes sostienen la narración.</p>
+  </div>
+  <div class="rejilla cols-4">
+    <article class="tarjeta concepto"><span class="icono">🕵️</span><span class="etiqueta">Narrador</span><h3>John Douglas</h3><p>Agente del FBI durante veinticinco años; su experiencia como perfilador es la columna del libro.</p></article>
+    <article class="tarjeta concepto"><span class="icono">✍️</span><span class="etiqueta">Coautor</span><h3>Mark Olshaker</h3><p>Escribe junto a Douglas y da forma narrativa a entrevistas, casos y material de formación.</p></article>
+    <article class="tarjeta concepto"><span class="icono">🎓</span><span class="etiqueta">Pionero</span><h3>Bob Ressler</h3><p>Uno de los agentes que impulsaron el estudio sistemático de asesinos en serie desde Quantico.</p></article>
+    <article class="tarjeta concepto"><span class="icono">📚</span><span class="etiqueta">Formación</span><h3>Roy Hazelwood</h3><p>Compañero de la unidad que asumió parte de la carga de casos durante la recuperación de Douglas.</p></article>
+  </div>
+</section>
+
+<section id="rutas">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">04 · Rutas de lectura</span>
+    <h2>Cinco bloques para recorrer el libro</h2>
+    <p>Pulsa cada bloque para ver un resumen propio. Los números remiten a los capítulos; se evitan detalles gráficos.</p>
+  </div>
+
+  <details class="cap" open>
+    <summary><span class="cifra">1-4</span> Los orígenes del perfilador</summary>
+    <div class="cuerpo-cap">
+      <ul>
+        <li><strong>Cap. 1, «En la mente del asesino»:</strong> propone pensar como un depredador para anticipar la elección de víctima.</li>
+        <li><strong>Cap. 2, «Mi madre se llamaba Holmes»:</strong> infancia y primeras señales de una vocación que no parecía evidente.</li>
+        <li><strong>Cap. 3, «Apuestas con gotas de lluvia»:</strong> ingreso exigente en el FBI y aprendizaje del trabajo de campo.</li>
+        <li><strong>Cap. 4, «Entre dos mundos»:</strong> primeros casos y la distancia entre la calle y el despacho.</li>
+      </ul>
+      <p class="frase">Clave: el método nace de observar decisiones, no de adivinar personalidades por intuición.</p>
+      <label class="check-leido"><input type="checkbox" class="cap-check" value="ruta1"> He leído este bloque</label>
+    </div>
+  </details>
+
+  <details class="cap">
+    <summary><span class="cifra">5-7</span> Nace la Ciencia del Comportamiento</summary>
+    <div class="cuerpo-cap">
+      <ul>
+        <li><strong>Cap. 5:</strong> la unidad se institucionaliza en Quantico y alrededor del curso de psicología criminal aplicada.</li>
+        <li><strong>Cap. 6, «El espectáculo sale de gira»:</strong> los agentes llevan la formación a organismos policiales de todo el país.</li>
+        <li><strong>Cap. 7, «El corazón de las tinieblas»:</strong> entrevistas con reclusos para entender recorridos delictivos y motivaciones.</li>
+      </ul>
+      <p class="frase">La pregunta que abre el capítulo 7 es también el eje del proyecto: ¿por qué alguien condenado aceptaría hablar con agentes federales?</p>
+      <label class="check-leido"><input type="checkbox" class="cap-check" value="ruta2"> He leído este bloque</label>
+    </div>
+  </details>
+
+  <details class="cap">
+    <summary><span class="cifra">8-10</span> El método se afina</summary>
+    <div class="cuerpo-cap">
+      <ul>
+        <li><strong>Cap. 8:</strong> una agresión a una anciana muestra cómo un detalle del lenguaje puede orientar un perfil.</li>
+        <li><strong>Cap. 9, «Ponerse en la piel del otro»:</strong> Douglas intenta reconstruir la lógica del atacante y admite el desgaste de mantener tantos casos abiertos.</li>
+        <li><strong>Cap. 10:</strong> la familia y la infancia aparecen como contexto, no como destino: el libro evita explicaciones simples.</li>
+      </ul>
+      <p class="frase">El perfil se presenta como hipótesis de trabajo: debe contrastarse con la evidencia y revisarse.</p>
+      <label class="check-leido"><input type="checkbox" class="cap-check" value="ruta3"> He leído este bloque</label>
+    </div>
+  </details>
+
+  <details class="cap">
+    <summary><span class="cifra">11-14</span> Casos que cambiaron la escala</summary>
+    <div class="cuerpo-cap">
+      <ul>
+        <li><strong>Cap. 11, «Atlanta»:</strong> la ciudad bajo presión por una serie de asesinatos de niños y la polémica sobre el perfil de Wayne Williams.</li>
+        <li><strong>Cap. 12, «Uno de los nuestros»:</strong> Jud Ray, agente de la unidad, sobrevive a un ataque de su esposa y vuelve al trabajo.</li>
+        <li><strong>Cap. 13:</strong> el relato conecta la cacería humana con la literatura y muestra el caso de Robert Hansen en Alaska.</li>
+        <li><strong>Cap. 14:</strong> cuatro años de preguntas en un pequeño pueblo de Illinois hasta identificar al responsable.</li>
+      </ul>
+      <p class="frase">Estos capítulos explican por qué el perfilado se volvió visible: los casos eran complejos y la presión pública enorme.</p>
+      <label class="check-leido"><input type="checkbox" class="cap-check" value="ruta4"> He leído este bloque</label>
+    </div>
+  </details>
+
+  <details class="cap">
+    <summary><span class="cifra">15-19</span> Víctimas, errores y legado</summary>
+    <div class="cuerpo-cap">
+      <ul>
+        <li><strong>Cap. 15:</strong> el daño no llega solo de desconocidos; el libro aborda también violencia en el entorno cercano.</li>
+        <li><strong>Cap. 16:</strong> secuestro de Shari Faye Smith en Carolina del Sur y tensión entre familia, policía y secuestrador.</li>
+        <li><strong>Cap. 17:</strong> una advertencia incómoda: cualquier persona puede convertirse en víctima.</li>
+        <li><strong>Cap. 18:</strong> entrevistas y debate público sobre la etiqueta de «loco» en el análisis criminal.</li>
+        <li><strong>Cap. 19, «A veces gana el dragón»:</strong> el caso de Green River y la dificultad de detener a un asesino en serie durante años.</li>
+      </ul>
+      <p class="frase">El cierre no es triunfal: reconoce avances y también fracasos, víctimas no identificadas y límites institucionales.</p>
+      <label class="check-leido"><input type="checkbox" class="cap-check" value="ruta5"> He leído este bloque</label>
+    </div>
+  </details>
+</section>
+
+<section id="conceptos">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">05 · Vocabulario</span>
+    <h2>Términos del oficio</h2>
+    <p>Pulsa una etiqueta para ver una definición sencilla, sin jerga ni detalles dañinos.</p>
+  </div>
+  <div class="rejilla" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))" id="chips">
+    <button class="chip" data-k="perfil">Perfil criminal</button>
+    <button class="chip" data-k="comportamiento">Ciencia del Comportamiento</button>
+    <button class="chip" data-k="serie">Asesino en serie</button>
+    <button class="chip" data-k="oportunidad">Víctima de oportunidad</button>
+    <button class="chip" data-k="modo">Modus operandi</button>
+    <button class="chip" data-k="firma">Firma</button>
+    <button class="chip" data-k="escena">Escena del crimen</button>
+    <button class="chip" data-k="proactivo">Perfilado proactivo</button>
+    <button class="chip" data-k="quantico">Quantico</button>
+    <button class="chip" data-k="hipotesis">Hipótesis</button>
+  </div>
+  <div class="tarjeta" id="definicion" aria-live="polite" style="margin-top:1rem; min-height:8.5rem">
+    <h3>Elige un término</h3>
+    <p>Las definiciones aparecen aquí al pulsar cualquiera de las etiquetas.</p>
+  </div>
+</section>
+
+<section id="cita">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">06 · Cita destacada</span>
+    <h2>La instrucción del capítulo 1</h2>
+  </div>
+  <div class="cita-hero">
+    <blockquote>«Ponte en el lugar del cazador»</blockquote>
+    <div class="autor">John Douglas · Mindhunter, capítulo 1</div>
+    <p style="max-width:62ch;margin:1.6rem auto 0;color:var(--muted)">La frase resume el gesto del perfilado: observar la escena desde la lógica de quien la produjo. Es una herramienta de análisis, no una identificación automática ni una excusa. La guía la usa como puerta de entrada al libro.</p>
+  </div>
+</section>
+
+<section id="contexto">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">07 · Contexto</span>
+    <h2>De Detroit a la cultura popular</h2>
+    <p>Fechas para situar la experiencia narrada y la edición que tienes en casa.</p>
+  </div>
+  <div class="timeline">
+    <div class="hito"><strong>1970</strong><p>Douglas se incorpora al FBI y trabaja en casos de fraude, secuestro y crimen callejero.</p></div>
+    <div class="hito"><strong>1975</strong><p>La Academia del FBI en Quantico se consolida como centro de formación; empieza a tomar forma la Ciencia del Comportamiento.</p></div>
+    <div class="hito"><strong>1977-1980</strong><p>La unidad imparte cursos, entrevista a presos y aplica perfiles en investigaciones de todo el país.</p></div>
+    <div class="hito"><strong>1981-1982</strong><p>Caso de los asesinatos de niños de Atlanta y trabajo con Scotland Yard en el «Destripador de Yorkshire».</p></div>
+    <div class="hito"><strong>1983</strong><p>Douglas sufre una grave enfermedad tras una conferencia en Nueva York; el prólogo arranca aquí.</p></div>
+    <div class="hito"><strong>1985-1989</strong><p>Casos de Shari Faye Smith y Green River; el perfilado se vuelve más visible y también más discutido.</p></div>
+    <div class="hito"><strong>1995</strong><p>Publicación de <em>Mindhunter: Inside the FBI Elite Serial Crime Unit</em>; traducción castellana de Ana Guelbenzu.</p></div>
+    <div class="hito"><strong>2017-2018</strong><p>La serie <em>Mindhunter</em> de David Fincher populariza el libro; la edición electrónica de Lectulandia/Titivillus se fecha en 2018.</p></div>
+  </div>
+</section>
+
+<section id="texto">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">08 · Texto completo</span>
+    <h2>Sobre el PDF incluido</h2>
+    <p>El archivo de 301 páginas se publica en esta ficha con autorización confirmada para esta biblioteca.</p>
+  </div>
+  <div class="rejilla cols-2">
+    <article class="tarjeta">
+      <span class="etiqueta">PDF disponible</span>
+      <h3>Mindhunter. Cazador de mentes</h3>
+      <p>Edición electrónica con título original <em>Mindhunter: Inside the FBI Elite Serial Crime Unit</em> (1995), autores John Douglas y Mark Olshaker, traducción de Ana Guelbenzu, editor digital Titivillus y distribución a través de Lectulandia. Incluye prólogo, 19 capítulos, notas y galería fotográfica.</p>
+      <div class="botones">
+        <a class="btn primary" href="mindhunter.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+        <a class="btn" href="https://www.penguinrandomhouse.com/books/104139/mindhunter-by-john-douglas-and-mark-olshaker/" target="_blank" rel="noopener">Ficha de la editorial ↗</a>
+      </div>
+    </article>
+    <article class="tarjeta">
+      <span class="etiqueta">Derechos</span>
+      <h3>Obra protegida, difusión autorizada</h3>
+      <p>Ni la obra de 1995 ni la traducción de Ana Guelbenzu son de dominio público; el PDF no declara una licencia de redistribución. Se publica aquí únicamente porque el usuario ha confirmado explícitamente su autorización para esta biblioteca. Se conservan autores, título original y traductora.</p>
+      <p class="frase">Las guías de esta biblioteca son elaboraciones originales: resúmenes, definiciones y análisis breves, no una copia del texto.</p>
+    </article>
+  </div>
+  <p class="aviso"><strong>Lectura responsable:</strong> si reutilizas el archivo, mantén la atribución y respeta la autorización bajo la que se comparte aquí. Para el estudio profesional, contrasta siempre con fuentes policiales, forenses y académicas.</p>
+</section>
+
+<section id="notas">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">09 · Tu espacio</span>
+    <h2>Mis notas de lectura</h2>
+    <p>Escribe aquí tus citas, dudas o ideas. El contenido se guarda automáticamente en este navegador y puedes descargarlo como texto.</p>
+  </div>
+  <textarea id="area-notas" placeholder="Ej.: ¿qué partes del perfil son observación y cuáles son hipótesis?&#10;¿qué cambia cuando el caso se hace público?"></textarea>
+  <div class="botones">
+    <button id="descargar">⬇ Descargar notas (.txt)</button>
+    <button id="borrar">Borrar notas</button>
+  </div>
+  <div class="guardado" id="estado-notas"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Mindhunter · guía interactiva.</strong> Resúmenes, definiciones y análisis originales para orientar la lectura de John Douglas y Mark Olshaker. Los casos involucran a personas reales; trátalos con respeto.</p>
+    <p><a href="../../index.html">← Volver a la biblioteca</a> · Hecho con HTML, CSS y JavaScript sin dependencias externas.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  /* Tema compartido con la portada */
+  const guardarTema = t => { try{ localStorage.setItem('biblioteca-tema', t); }catch(e){} };
+  let tema = 'claro';
+  try{ tema = localStorage.getItem('biblioteca-tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro'); }catch(e){}
+  function aplicarTema(){
+    document.documentElement.dataset.theme = tema === 'oscuro' ? 'dark' : 'light';
+    $('#tema').textContent = tema === 'oscuro' ? '☀ Modo día' : '◐ Modo noche';
+    dibujarEscena();
+  }
+  $('#tema').addEventListener('click', () => { tema = tema === 'oscuro' ? 'claro' : 'oscuro'; guardarTema(tema); aplicarTema(); });
+  $('#imprimir').addEventListener('click', () => print());
+
+  /* Progreso y navegación */
+  const barra = $('#barra-progreso');
+  function actualizarProgreso(){
+    const h = document.documentElement;
+    const total = h.scrollHeight - h.clientHeight;
+    barra.style.width = (total > 0 ? (h.scrollTop / total) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', actualizarProgreso, {passive:true});
+  addEventListener('resize', actualizarProgreso);
+  actualizarProgreso();
+
+  const enlaces = $$('nav.barra a');
+  const observer = new IntersectionObserver(entradas => {
+    entradas.forEach(e => {
+      if(e.isIntersecting){
+        enlaces.forEach(a => a.classList.toggle('activo', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, {rootMargin:'-25% 0px -65% 0px'});
+  $$('main section').forEach(s => observer.observe(s));
+
+  /* Animación: tablero de casos con lupa */
+  const canvas = $('#escena'), ctx = canvas.getContext('2d');
+  const btnAnim = $('#animacion');
+  let enMarcha = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t = 0;
+  aplicarTema();
+  btnAnim.textContent = enMarcha ? '❚❚ Pausar' : '▶ Reanudar';
+  btnAnim.addEventListener('click', () => {
+    enMarcha = !enMarcha;
+    btnAnim.textContent = enMarcha ? '❚❚ Pausar' : '▶ Reanudar';
+    if(enMarcha) requestAnimationFrame(bucle);
+  });
+
+  function colores(){
+    const oscuro = document.documentElement.dataset.theme === 'dark';
+    return oscuro
+      ? {fondo:'#151c20',tablero:'#2b3740',nota:'#394852',tinta:'#b4cad5',linea:'#4c626e',brillo:'rgba(120,179,209,.18)',marca:'#d0a968'}
+      : {fondo:'#e0e6ea',tablero:'#fbfcfd',nota:'#e8eef1',tinta:'#5b6d77',linea:'#b9c9d2',brillo:'rgba(40,91,122,.12)',marca:'#a67634'};
+  }
+  function dibujarEscena(){
+    if(!ctx) return;
+    const c = colores(), W = canvas.width, H = canvas.height;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = c.fondo; ctx.fillRect(0,0,W,H);
+
+    const x=42,y=48,w=556,h=322;
+    ctx.fillStyle = c.tablero; ctx.fillRect(x,y,w,h);
+    ctx.strokeStyle = c.linea; ctx.lineWidth=2; ctx.strokeRect(x,y,w,h);
+
+    const notas=[[86,88],[268,78],[448,100],[104,236],[286,250],[460,248]];
+    ctx.strokeStyle=c.linea; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(notas[0][0]+48,notas[0][1]+24); ctx.lineTo(notas[1][0]+8,notas[1][1]+18); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(notas[1][0]+50,notas[1][1]+26); ctx.lineTo(notas[2][0]+4,notas[2][1]+20); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(notas[1][0]+28,notas[1][1]+46); ctx.lineTo(notas[4][0]+28,notas[4][1]+4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(notas[4][0]+52,notas[4][1]+22); ctx.lineTo(notas[5][0]+6,notas[5][1]+16); ctx.stroke();
+
+    notas.forEach((p,i)=>{
+      ctx.fillStyle=c.nota; ctx.fillRect(p[0],p[1],96,58);
+      ctx.strokeStyle=c.linea; ctx.strokeRect(p[0],p[1],96,58);
+      ctx.fillStyle=c.tinta;
+      for(let r=0;r<3;r++) ctx.fillRect(p[0]+10,p[1]+13+r*13, 70-(i+r)%3*14, 3);
+    });
+
+    const ang = t*0.012;
+    const lx = x+w/2 + Math.cos(ang)*175;
+    const ly = y+h/2 + Math.sin(ang*0.8)*105;
+    ctx.save();
+    ctx.translate(lx,ly);
+    ctx.strokeStyle=c.marca; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.arc(0,0,27,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(19,19); ctx.lineTo(40,40); ctx.stroke();
+    ctx.fillStyle=c.brillo; ctx.beginPath(); ctx.arc(0,0,25,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle=c.tinta; ctx.font='15px system-ui,sans-serif';
+    ctx.fillText('19 capítulos · una hipótesis que se contrasta', 24, 30);
+  }
+  function bucle(){
+    if(!enMarcha) return;
+    t += 1;
+    dibujarEscena();
+    requestAnimationFrame(bucle);
+  }
+  if(ctx){ if(enMarcha) requestAnimationFrame(bucle); else dibujarEscena(); }
+  addEventListener('resize', dibujarEscena);
+
+  /* Conceptos */
+  const definiciones = {
+    perfil:['Perfil criminal','Descripción provisional de rasgos y comportamientos probables de un autor desconocido, construida a partir de la evidencia. Orienta la investigación; no es una prueba.'],
+    comportamiento:['Ciencia del Comportamiento','Área del FBI que estudió la conducta criminal y la relación entre escena, víctima y autor para apoyar investigaciones y formar agentes.'],
+    serie:['Asesino en serie','Término usado en criminología para designar homicidios cometidos por el mismo autor en episodios separados. El libro contribuyó a popularizar el concepto.'],
+    oportunidad:['Víctima de oportunidad','Persona elegida por accesibilidad o vulnerabilidad en un momento concreto, no necesariamente por un vínculo previo con el agresor.'],
+    modo:['Modus operandi','Forma recurrente de actuar que puede cambiar con la experiencia: incluye decisiones prácticas sobre acceso, control y ocultamiento.'],
+    firma:['Firma','Elemento simbólico o repetitivo que, según el perfilado, puede expresar una necesidad personal del autor. Debe interpretarse con cautela y contrastarse.'],
+    escena:['Escena del crimen','Lugar y conjunto de indicios que se documentan antes de mover nada. La reconstrucción cuidadosa es la base de cualquier perfil.'],
+    proactivo:['Perfilado proactivo','Uso del perfil antes de detener a nadie: priorizar sospechosos, prever comportamientos futuros o avisar a la policía sobre posibles víctimas.'],
+    quantico:['Quantico','Sede de la Academia del FBI en Virginia. En el libro es el lugar donde la enseñanza, los casos y el estudio de presos convergen.'],
+    hipotesis:['Hipótesis','Explicación provisional que debe comprobarse con datos. El libro insiste en que un perfil acierta o se descarta, pero nunca sustituye la investigación.']
+  };
+  $$('#chips .chip').forEach(chip => chip.addEventListener('click', () => {
+    $$('#chips .chip').forEach(c => c.classList.remove('activo'));
+    chip.classList.add('activo');
+    const d = definiciones[chip.dataset.k];
+    $('#definicion').innerHTML = '<h3>' + d[0] + '</h3><p>' + d[1] + '</p>';
+  }));
+
+  /* Progreso de lectura */
+  const checks = $$('.cap-check');
+  const checkGeneral = $('#check-general');
+  const clave = 'mindhunter-leidos';
+  let leidos = {};
+  try{ leidos = JSON.parse(localStorage.getItem(clave) || '{}'); }catch(e){ leidos = {}; }
+  function sincronizar(){
+    checks.forEach(c => c.checked = !!leidos[c.value]);
+    checkGeneral.checked = !!leidos.general;
+    const n = Object.values(leidos).filter(Boolean).length;
+    $('#progreso-leido').textContent = 'Progreso: ' + n + ' de 6 apartados';
+  }
+  function guardarProgreso(){
+    leidos = {};
+    checks.forEach(c => { if(c.checked) leidos[c.value] = true; });
+    if(checkGeneral.checked) leidos.general = true;
+    try{ localStorage.setItem(clave, JSON.stringify(leidos)); }catch(e){}
+    sincronizar();
+  }
+  checks.forEach(c => c.addEventListener('change', guardarProgreso));
+  checkGeneral.addEventListener('change', guardarProgreso);
+  sincronizar();
+
+  /* Notas personales */
+  const area = $('#area-notas'), estado = $('#estado-notas');
+  try{ area.value = localStorage.getItem('mindhunter-notas') || ''; }catch(e){}
+  let temporizador;
+  area.addEventListener('input', () => {
+    clearTimeout(temporizador);
+    estado.textContent = 'Escribiendo…';
+    temporizador = setTimeout(() => {
+      try{ localStorage.setItem('mindhunter-notas', area.value); estado.textContent = 'Guardado ✔'; }
+      catch(e){ estado.textContent = 'No se pudo guardar en este navegador.'; }
+    }, 400);
+  });
+  $('#descargar').addEventListener('click', () => {
+    const blob = new Blob([area.value], {type:'text/plain;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'mis-notas-mindhunter.txt';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  $('#borrar').addEventListener('click', () => {
+    if(!confirm('¿Borrar todas las notas guardadas?')) return;
+    area.value = '';
+    try{ localStorage.removeItem('mindhunter-notas'); }catch(e){}
+    estado.textContent = 'Notas borradas.';
+  });
+})();
+</script>
+</body>
+</html>

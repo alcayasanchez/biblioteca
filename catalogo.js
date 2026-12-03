@@ -350,5 +350,23 @@ window.CATALOGO = [
     pdfLabel: "Abrir PDF ↗",
     pdfNota: "Castellano · 294 páginas · versión de Julio Cortés; difusión autorizada en esta biblioteca",
     destacado: true
+  },
+  {
+    id: "mindhunter",
+    titulo: "Mindhunter. Cazador de mentes",
+    autor: "John Douglas y Mark Olshaker",
+    anio: "1995",
+    genero: "No ficción",
+    tipo: "Guía interactiva",
+    descripcion: "Los 19 capítulos agrupados en cinco bloques, el método del perfilado, las voces de la unidad del FBI, conceptos, contexto y notas personales.",
+    resumen: "John Douglas cuenta cómo el FBI empezó a estudiar la mente de los criminales violentos y a convertir la observación de una escena en una hipótesis útil para la investigación. Entre casos célebres y costes personales, el libro muestra el origen del perfilado moderno y también sus límites.",
+    etiquetas: ["Criminología", "FBI", "Autorizada"],
+    portada: "🔍",
+    color: ["#1f3b52", "#a67634"],
+    ruta: "libros/mindhunter/index.html",
+    pdf: "libros/mindhunter/mindhunter.pdf",
+    pdfLabel: "Abrir PDF ↗",
+    pdfNota: "Castellano · 301 páginas · traducción de Ana Guelbenzu; difusión autorizada en esta biblioteca",
+    destacado: true
   }
 ];
