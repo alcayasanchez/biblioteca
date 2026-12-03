@@ -440,5 +440,23 @@ window.CATALOGO = [
     pdfLabel: "Abrir PDF ↗",
     pdfNota: "Castellano · 229 páginas · edición sin traductor identificado; difusión autorizada en esta biblioteca",
     destacado: true
+  },
+  {
+    id: "los-miserables",
+    titulo: "Los miserables",
+    autor: "Victor Hugo",
+    anio: "1862",
+    genero: "Novela",
+    tipo: "Guía interactiva",
+    descripcion: "Las cinco partes y 185 capítulos, los personajes, los temas de justicia y redención, el contexto y notas personales.",
+    resumen: "Jean Valjean sale del presidio marcado por un número y encuentra en el obispo Myriel una segunda oportunidad. Su camino lo lleva a rescatar a Cosette, a cruzar la ley implacable de Javert y a vivir la insurrección de 1832, en una novela sobre la miseria, el perdón y la dignidad.",
+    etiquetas: ["Clásico francés", "Novela social", "Autorizada"],
+    portada: "🕯️",
+    color: ["#35506b", "#9a6b2f"],
+    ruta: "libros/los-miserables/index.html",
+    pdf: "libros/los-miserables/los_miserables.pdf",
+    pdfLabel: "Abrir PDF ↗",
+    pdfNota: "Castellano · 305 páginas · edición sin traductor identificado; difusión autorizada en esta biblioteca",
+    destacado: true
   }
 ];

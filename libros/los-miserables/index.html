@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los miserables · Biblioteca digital</title>
+<meta name="description" content="Guía interactiva de Los miserables, de Victor Hugo: las cinco partes, los personajes, los temas, el contexto y notas sobre el texto completo.">
+<style>
+  :root{
+    --bg:#f1f0eb; --bg2:#e1dfd5; --card:#fbfaf6; --ink:#24262b; --muted:#676b74;
+    --accent:#35506b; --accent2:#9a6b2f; --line:#d6d2c7; --shadow:0 10px 30px rgba(46,52,64,.10);
+    --radius:16px; --max:1080px;
+  }
+  [data-theme="dark"]{
+    --bg:#14171c; --bg2:#1e232b; --card:#242a33; --ink:#eceef2; --muted:#b4bac4;
+    --accent:#9db8d4; --accent2:#d3a664; --line:#39414c; --shadow:0 10px 30px rgba(0,0,0,.40);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:92px}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif; line-height:1.7;
+    transition:background .25s,color .25s}
+  h1,h2,h3,.ui{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  h2{font-size:1.9rem; line-height:1.2; margin:0 0 .6rem}
+  h3{margin:.2rem 0 .5rem; font-size:1.05rem}
+  p{margin:.7rem 0}
+  a{color:var(--accent)}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 1.2rem}
+  .eyebrow{font-family:system-ui,sans-serif; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--accent2); font-weight:700}
+
+  #barra-progreso{position:fixed; top:0; left:0; height:4px; width:0; background:linear-gradient(90deg,var(--accent),var(--accent2)); z-index:100; transition:width .1s linear}
+
+  header.hero{position:relative; overflow:hidden; background:linear-gradient(160deg,var(--bg2),var(--bg) 65%); border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:2rem; align-items:center; padding:4.4rem 0 3.2rem}
+  .hero h1{font-size:clamp(2.3rem,5.5vw,4rem); line-height:1.03; margin:.4rem 0 .8rem; letter-spacing:-.03em}
+  .hero h1 em{color:var(--accent); font-style:normal}
+  .hero .lead{font-size:1.15rem; max-width:46ch; color:var(--muted)}
+  .botones{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.6rem}
+  button,.btn{font:inherit; cursor:pointer; border-radius:999px; border:1px solid var(--line); padding:.55rem 1.05rem; background:var(--card); color:var(--ink); font-size:.9rem; text-decoration:none; display:inline-block; transition:transform .15s,border-color .15s}
+  button:hover,.btn:hover{transform:translateY(-2px); border-color:var(--accent)}
+  button.primary,.btn.primary{background:var(--accent); color:#fff; border-color:var(--accent)}
+  [data-theme="dark"] button.primary,[data-theme="dark"] .btn.primary{color:#14171c}
+  .lienzo-marco{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:.8rem}
+  canvas{display:block; width:100%; height:auto; border-radius:10px}
+  .lienzo-controles{display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-top:.55rem}
+  .lienzo-controles small{color:var(--muted); font-family:system-ui,sans-serif}
+
+  .aviso{margin:1.6rem 0 0; padding:.9rem 1.1rem; border-left:4px solid var(--accent2); background:var(--card); border-radius:0 12px 12px 0; font-size:.92rem; color:var(--muted)}
+
+  nav.barra{position:sticky; top:0; z-index:50; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  nav.barra ul{display:flex; gap:.25rem; list-style:none; margin:0; padding:.55rem 0; overflow-x:auto; scrollbar-width:none}
+  nav.barra ul::-webkit-scrollbar{display:none}
+  nav.barra a{white-space:nowrap; text-decoration:none; color:var(--muted); font-family:system-ui,sans-serif; font-size:.85rem; padding:.45rem .75rem; border-radius:999px}
+  nav.barra a:hover,nav.barra a.activo{background:var(--card); color:var(--accent)}
+
+  section{padding:4rem 0 1rem}
+  section+section{border-top:1px solid var(--line)}
+  .cabecera-seccion{margin-bottom:1.8rem}
+  .cabecera-seccion p{color:var(--muted); max-width:70ch}
+  .rejilla{display:grid; gap:1rem}
+  .cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:850px){.hero-grid,.cols-2,.cols-3,.cols-4{grid-template-columns:1fr}}
+  @media(min-width:851px) and (max-width:1050px){.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  .tarjeta{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:1.3rem; box-shadow:var(--shadow)}
+  .tarjeta.num{position:relative; overflow:hidden}
+  .tarjeta.num .numero{font-family:system-ui,sans-serif; font-size:3.2rem; font-weight:800; line-height:1; color:var(--accent); opacity:.18; position:absolute; right:1rem; top:.6rem}
+  .tarjeta p{font-size:.93rem; color:var(--muted); margin-bottom:0}
+  .etiqueta{display:inline-block; font-family:system-ui,sans-serif; font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; font-weight:700; color:var(--accent2); margin-bottom:.4rem}
+  .concepto{text-align:center}
+  .concepto .icono{font-size:2.2rem; display:block; margin-bottom:.3rem}
+
+  details.cap{background:var(--card); border:1px solid var(--line); border-radius:14px; margin-bottom:.8rem; overflow:hidden}
+  details.cap summary{cursor:pointer; list-style:none; padding:1.1rem 1.2rem; display:flex; align-items:center; gap:.9rem; font-family:system-ui,sans-serif; font-weight:650}
+  details.cap summary::-webkit-details-marker{display:none}
+  details.cap summary::after{content:"＋"; margin-left:auto; color:var(--accent); font-size:1.2rem}
+  details.cap[open] summary::after{content:"－"}
+  details.cap summary .cifra{background:var(--accent); color:#fff; border-radius:8px; min-width:2.4rem; height:2rem; display:grid; place-items:center; font-size:.78rem; padding:0 .3rem}
+  [data-theme="dark"] details.cap summary .cifra{color:#14171c}
+  .cuerpo-cap{padding:0 1.2rem 1.3rem}
+  .cuerpo-cap ul{padding-left:1.2rem}
+  .cuerpo-cap li{margin:.35rem 0}
+  .frase{border-left:3px solid var(--accent2); padding:.4rem 0 .4rem 1rem; margin:1.1rem 0; font-style:italic; color:var(--muted)}
+
+  .chip{border:1px solid var(--line); background:var(--card); border-radius:999px; padding:.5rem 1rem; cursor:pointer; font-family:system-ui,sans-serif; font-size:.87rem}
+  .chip:hover,.chip.activo{border-color:var(--accent); color:var(--accent)}
+  #definicion{margin-top:1rem; min-height:8.5rem}
+  #definicion h3{color:var(--accent); font-size:1.2rem}
+
+  .cita-hero{text-align:center; padding:2.5rem 1.5rem; border-radius:var(--radius); background:linear-gradient(145deg,var(--card),var(--bg2)); border:1px solid var(--line)}
+  .cita-hero blockquote{font-size:clamp(1.5rem,3.5vw,2.3rem); line-height:1.3; margin:0; font-style:italic}
+  .cita-hero .autor{font-family:system-ui,sans-serif; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-top:1.2rem}
+
+  .timeline{position:relative; padding-left:1.8rem; margin-top:1.5rem}
+  .timeline::before{content:""; position:absolute; left:.4rem; top:.4rem; bottom:.4rem; width:2px; background:var(--line)}
+  .hito{position:relative; margin-bottom:1.4rem}
+  .hito::before{content:""; position:absolute; left:-1.58rem; top:.6rem; width:12px; height:12px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--bg)}
+  .hito strong{font-family:system-ui,sans-serif; color:var(--accent)}
+  .hito p{margin:.15rem 0; color:var(--muted); font-size:.93rem}
+
+  textarea{width:100%; min-height:190px; resize:vertical; padding:1rem; border-radius:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-family:Georgia,serif; font-size:1rem; line-height:1.6}
+  .guardado{font-family:system-ui,sans-serif; font-size:.8rem; color:var(--muted); min-height:1.2rem}
+
+  footer{padding:3rem 0 4rem; color:var(--muted); font-size:.88rem; border-top:1px solid var(--line); margin-top:3rem}
+  footer a{color:var(--accent)}
+  .progreso-leido{font-family:system-ui,sans-serif; font-size:.85rem; color:var(--muted); margin-top:.8rem}
+  .check-leido{display:flex; gap:.5rem; align-items:center; font-family:system-ui,sans-serif; font-size:.85rem; color:var(--muted); margin-top:1rem; cursor:pointer}
+
+  @media print{nav.barra,.botones,.lienzo-marco,#notas,#barra-progreso{display:none!important} section{padding:1.5rem 0;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="barra-progreso" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Novela social · Romanticismo francés · 1862</span>
+      <h1><em>Los miserables</em></h1>
+      <p class="lead">Guía interactiva para recorrer las cinco partes de la novela de Victor Hugo: la caída y la redención de Jean Valjean, la ley implacable de Javert y el París de la miseria y las barricadas.</p>
+      <div class="botones">
+        <a class="btn" href="../../index.html">← Biblioteca</a>
+        <a class="btn primary ui" href="los_miserables.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+        <a class="btn ui" href="#intro">Empezar la lectura ↓</a>
+        <button id="tema" aria-label="Cambiar tema">◐ Modo noche</button>
+        <button id="imprimir" aria-label="Imprimir documento">⎙ Imprimir</button>
+      </div>
+      <p class="aviso"><strong>Sobre la edición:</strong> la novela de Victor Hugo está en dominio público, pero este PDF de 305 páginas no indica traductor, editorial ni licencia de redistribución. Conserva las cinco partes y el desenlace, aunque con 185 divisiones frente a las 365 del original parece una versión abreviada. Se publica aquí con la autorización confirmada del usuario para esta biblioteca.</p>
+    </div>
+    <div class="lienzo-marco">
+      <canvas id="escena" width="640" height="420" role="img" aria-label="Animación nocturna de los tejados de París, con una ventana iluminada, humo en las chimeneas y una barricada al fondo"></canvas>
+      <div class="lienzo-controles">
+        <small>«La dicha suprema de la vida es la convicción de que somos amados» · Parte I, libro V</small>
+        <button id="animacion">❚❚ Pausar</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="barra" aria-label="Navegación por secciones">
+  <div class="wrap">
+    <ul>
+      <li><a href="#intro">La novela</a></li>
+      <li><a href="#estructura">Estructura</a></li>
+      <li><a href="#personas">Personajes</a></li>
+      <li><a href="#rutas">Las cinco partes</a></li>
+      <li><a href="#conceptos">Conceptos</a></li>
+      <li><a href="#cita">Cita</a></li>
+      <li><a href="#contexto">Contexto</a></li>
+      <li><a href="#texto">Texto completo</a></li>
+      <li><a href="los_miserables.pdf" target="_blank" rel="noopener">PDF ↗</a></li>
+      <li><a href="#notas">Mis notas</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="intro">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">01 · El punto de partida</span>
+    <h2>La historia de un hombre que intenta dejar de ser su condena</h2>
+    <p><em>Los miserables</em> se publicó en 1862, mientras Victor Hugo vivía exiliado en Guernsey. La novela sigue a Jean Valjean, un antiguo presidiario condenado por robar un pan, desde su salida del presidio hasta su muerte. En el camino aparecen Fantina, Cosette, Marius, los Thénardier, los revolucionarios del ABC y Javert, el inspector que no sabe concebir la ley sin castigo. Hugo alterna la novela de personajes con ensayos sobre la miseria, la educación, el convento, las cloacas y las barricadas de 1832.</p>
+  </div>
+  <div class="rejilla cols-2">
+    <article class="tarjeta">
+      <span class="etiqueta">Tema central</span>
+      <h3>Redención y segunda oportunidad</h3>
+      <p>El obispo Myriel no absuelve a Valjean: le devuelve la posibilidad de elegir. A partir de ahí, la novela pregunta si una persona puede cambiar cuando la sociedad la ha marcado para siempre con un número.</p>
+    </article>
+    <article class="tarjeta">
+      <span class="etiqueta">Clave de lectura</span>
+      <h3>Justicia frente a misericordia</h3>
+      <p>Javert no es un villano de folletín: encarna una idea de la ley sin excepciones. Su conflicto con Valjean convierte la novela en una discusión sobre el castigo, la culpa y la dignidad.</p>
+    </article>
+  </div>
+  <p class="frase">La novela no pregunta solo si Jean Valjean merece perdón, sino si una sociedad que lo condena de por vida puede llamarse justa.</p>
+  <p class="aviso"><strong>Aviso de contenido:</strong> la obra incluye pobreza extrema, prostitución forzada, violencia, enfermedad y muerte de personajes infantiles. Esta guía resume la estructura y los temas sin recrearse en el sufrimiento.</p>
+</section>
+
+<section id="estructura">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">02 · Mapa de la obra</span>
+    <h2>Cinco partes, una sola pregunta moral</h2>
+    <p>La edición del PDF conserva la división original en cinco grandes partes y las ordena en 37 libros y 185 capítulos. El texto es más breve que el de las ediciones íntegras, pero mantiene el arco completo hasta la muerte de Jean Valjean.</p>
+  </div>
+  <div class="rejilla cols-4">
+    <article class="tarjeta num"><span class="numero">5</span><span class="etiqueta">Partes</span><h3>Fantina · Cosette · Marius · Saint-Denis · Valjean</h3><p>Cada parte cambia de centro: la caída, la infancia rescatada, el joven republicano, la insurrección y el final del protagonista.</p></article>
+    <article class="tarjeta num"><span class="numero">37</span><span class="etiqueta">Libros</span><h3>Capítulos cortos</h3><p>Hugo agrupa la acción en libros con títulos propios y capítulos breves, a menudo con digresiones históricas o filosóficas.</p></article>
+    <article class="tarjeta num"><span class="numero">185</span><span class="etiqueta">Divisiones</span><h3>Versión abreviada</h3><p>Frente a los 365 capítulos de las ediciones íntegras, esta versión condensa escenas y reflexiones, pero conserva el argumento principal.</p></article>
+    <article class="tarjeta num"><span class="numero">1862</span><span class="etiqueta">Publicación</span><h3>Exilio y compromiso</h3><p>Hugo publica la novela en Bruselas y París mientras denuncia la miseria y la represión desde el destierro.</p><label class="check-leido"><input type="checkbox" id="check-general"> He repasado la estructura</label></article>
+  </div>
+  <div class="progreso-leido" id="progreso-leido">Progreso: 0 de 6 apartados</div>
+</section>
+
+<section id="personas">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">03 · Personajes</span>
+    <h2>Los rostros de la miseria y de la ley</h2>
+    <p>La novela cruza a antiguos presidiarios, niños explotados, estudiantes republicanos y criminales. Estas fichas ayudan a seguir sus vínculos.</p>
+  </div>
+  <div class="rejilla cols-3">
+    <article class="tarjeta concepto"><span class="icono">🔗</span><span class="etiqueta">Protagonista</span><h3>Jean Valjean</h3><p>Presidiario número 24601. El obispo Myriel lo acoge, le regala los candelabros y lo empuja a cambiar. Como señor Madeleine llega a ser alcalde; después rescata a Cosette y dedica su vida a protegerla.</p></article>
+    <article class="tarjeta concepto"><span class="icono">⚖️</span><span class="etiqueta">Antagonista</span><h3>Javert</h3><p>Inspector de policía nacido en la cárcel. Cree que la ley lo explica todo y que un criminal no puede dejar de serlo. Cuando Valjean lo perdona, su mundo se derrumba y se suicida.</p></article>
+    <article class="tarjeta concepto"><span class="icono">🌾</span><span class="etiqueta">Tragedia</span><h3>Fantina</h3><p>Obrera abandonada por su amante. Deja a Cosette con los Thénardier, pierde el trabajo, se prostituye y muere sin ver a su hija libre. Su historia abre la crítica social de la novela.</p></article>
+    <article class="tarjeta concepto"><span class="icono">🕯️</span><span class="etiqueta">Infancia</span><h3>Cosette</h3><p>Hija de Fantina. Vive explotada en la posada de los Thénardier hasta que Valjean la rescata. Crece protegida y se enamora de Marius; su felicidad es el resultado del sacrificio ajeno.</p></article>
+    <article class="tarjeta concepto"><span class="icono">📚</span><span class="etiqueta">Revolución</span><h3>Marius Pontmercy</h3><p>Nieto del monárquico Gillenormand. Rompe con su familia, se une a los Amigos del ABC y se enamora de Cosette. Su historia conecta el amor privado con la insurrección pública.</p></article>
+    <article class="tarjeta concepto"><span class="icono">🕷️</span><span class="etiqueta">Villano</span><h3>Thénardier</h3><p>Posadero, estafador y criminal. Explota a Cosette y luego intenta extorsionar a Valjean. Representa la miseria moral: la pobreza no lo vuelve noble, sino más cruel.</p></article>
+    <article class="tarjeta concepto"><span class="icono">🪓</span><span class="etiqueta">Villana</span><h3>Madame Thénardier</h3><p>Esposa del posadero. Mima a sus hijas y maltrata a Cosette. Su violencia cotidiana muestra cómo la miseria y el resentimiento se descargan sobre los más débiles.</p></article>
+    <article class="tarjeta concepto"><span class="icono">🪶</span><span class="etiqueta">Infancia</span><h3>Gavroche</h3><p>Hijo abandonado de los Thénardier. Vive en las calles, roba para comer y se suma a la barricada. Muere cantando mientras recoge cartuchos para los insurgentes.</p></article>
+    <article class="tarjeta concepto"><span class="icono">🚩</span><span class="etiqueta">República</span><h3>Enjolras</h3><p>Jefe de los Amigos del ABC. Defiende la república y la justicia social con una convicción absoluta. Muere en la barricada junto a sus compañeros.</p></article>
+  </div>
+</section>
+
+<section id="rutas">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">04 · Las cinco partes</span>
+    <h2>Un recorrido por la novela</h2>
+    <p>Pulsa cada parte para leer su resumen. Los títulos de los libros remiten a la edición del PDF.</p>
+  </div>
+
+  <details class="cap" open>
+    <summary><span class="cifra">I</span> Fantina: la caída y el primer rescate</summary>
+    <div class="cuerpo-cap">
+      <ul>
+        <li><strong>Libros I-II:</strong> el obispo Myriel acoge a Jean Valjean, recién salido del presidio. Valjean roba la plata y, en lugar de denunciarlo, el obispo le regala los candelabros y le exige que use ese dinero para ser bueno.</li>
+        <li><strong>Libros III-V:</strong> Valjean se transforma en el señor Madeleine y llega a alcalde. Fantina es despedida de su fábrica, se prostituye para mantener a Cosette y muere tras denunciar la injusticia.</li>
+        <li><strong>Libros VI-VIII:</strong> el caso Champmathieu obliga a Valjean a elegir entre su posición y la verdad. Se entrega para evitar una condena injusta; Javert lo detiene, pero él escapa y huye a París.</li>
+      </ul>
+      <p class="frase">El bien no se demuestra con una buena acción aislada, sino con la decisión de cargar con las consecuencias de ser justo.</p>
+      <label class="check-leido"><input type="checkbox" class="cap-check" value="parte1"> He leído esta parte</label>
+    </div>
+  </details>
+
+  <details class="cap">
+    <summary><span class="cifra">II</span> Cosette: la infancia rescatada</summary>
+    <div class="cuerpo-cap">
+      <ul>
+        <li><strong>Libros I-III:</strong> tras Waterloo, Valjean llega a Montfermeil y encuentra a Cosette obligada a servir en la posada de los Thénardier. Paga una deuda abusiva y se la lleva a París.</li>
+        <li><strong>Libros IV-V:</strong> Javert los persigue; Valjean se refugia con Cosette en el convento de Petit-Picpus, donde trabaja como jardinero. Cosette crece protegida y Valjean empieza a conocer la felicidad.</li>
+        <li><strong>Libro VI:</strong> la vida en el convento y la reflexión de Valjean sobre su pasado cierran la parte. La niña rescatada se convierte en el centro de su vida.</li>
+      </ul>
+      <p class="frase">El rescate de Cosette no borra la miseria de Fantina, pero convierte la promesa hecha a una moribunda en una forma de redención cotidiana.</p>
+      <label class="check-leido"><input type="checkbox" class="cap-check" value="parte2"> He leído esta parte</label>
+    </div>
+  </details>
+
+  <details class="cap">
+    <summary><span class="cifra">III</span> Marius: el amor y la conspiración</summary>
+    <div class="cuerpo-cap">
+      <ul>
+        <li><strong>Libros I-III:</strong> se presenta a Marius, su abuelo Gillenormand y su padre, el coronel Pontmercy. Marius abandona la casa familiar y vive pobre entre libros y amigos republicanos.</li>
+        <li><strong>Libros IV-VI:</strong> conoce a los Amigos del ABC y se enamora de Cosette en el jardín de la calle Plumet. Valjean, celoso, decide alejarla.</li>
+        <li><strong>Libros VII-VIII:</strong> los Thénardier intentan extorsionar a Valjean; Marius interviene y descubre que el supuesto benefactor es un antiguo presidiario. La parte termina con Gavroche y la preparación de la revuelta.</li>
+      </ul>
+      <p class="frase">Marius descubre que la política y el amor no son mundos separados: la miseria que denuncia en la calle es la misma que amenaza su felicidad.</p>
+      <label class="check-leido"><input type="checkbox" class="cap-check" value="parte3"> He leído esta parte</label>
+    </div>
+  </details>
+
+  <details class="cap">
+    <summary><span class="cifra">IV</span> Saint-Denis: el idilio y la barricada</summary>
+    <div class="cuerpo-cap">
+      <ul>
+        <li><strong>Libros I-III:</strong> Hugo repasa el París popular y la historia de la insurrección; Cosette y Marius viven su idilio mientras Valjean prepara la marcha a Inglaterra.</li>
+        <li><strong>Libros IV-VI:</strong> estalla la revuelta del 5 de junio de 1832. Marius se une a la barricada de la calle Saint-Denis; Gavroche, Eponina y los Amigos del ABC se implican.</li>
+        <li><strong>Libro VII:</strong> la barricada resiste, pero cae. Valjean llega para proteger a Marius; Javert es entregado a Valjean, que lo perdona. La parte termina con Valjean leyendo la carta de despedida de Marius.</li>
+      </ul>
+      <p class="frase">La barricada es el lugar donde la novela pone a prueba sus ideas: la justicia social exige algo más que buenas intenciones.</p>
+      <label class="check-leido"><input type="checkbox" class="cap-check" value="parte4"> He leído esta parte</label>
+    </div>
+  </details>
+
+  <details class="cap">
+    <summary><span class="cifra">V</span> Jean Valjean: la cloaca y la última luz</summary>
+    <div class="cuerpo-cap">
+      <ul>
+        <li><strong>Libros I-II:</strong> Valjean salva a Marius herido y lo saca de la barricada a través de las cloacas de París. Thénardier aparece en la oscuridad y cree poder chantajearlo.</li>
+        <li><strong>Libro III:</strong> Javert, desorientado por el perdón de Valjean, escribe sus últimas órdenes y se arroja al Sena.</li>
+        <li><strong>Libros IV-VIII:</strong> Marius se recupera y se casa con Cosette. Valjean confiesa su pasado a Marius, se aísla y muere acompañado por los dos jóvenes. La novela termina en el cementerio Père-Lachaise, ante una tumba sin nombre.</li>
+      </ul>
+      <p class="frase">El final no premia a Valjean con una vida cómoda: le concede morir sabiendo que Cosette ha sido amada y que él ha cumplido su promesa.</p>
+      <label class="check-leido"><input type="checkbox" class="cap-check" value="parte5"> He leído esta parte</label>
+    </div>
+  </details>
+</section>
+
+<section id="conceptos">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">05 · Vocabulario</span>
+    <h2>Las ideas que sostienen la novela</h2>
+    <p>Pulsa una etiqueta para ver una definición breve y su función en la obra.</p>
+  </div>
+  <div class="rejilla" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))" id="chips">
+    <button class="chip" data-k="justicia">Justicia</button>
+    <button class="chip" data-k="misericordia">Misericordia</button>
+    <button class="chip" data-k="redencion">Redención</button>
+    <button class="chip" data-k="ley">Ley</button>
+    <button class="chip" data-k="pobreza">Pobreza</button>
+    <button class="chip" data-k="amor">Amor</button>
+    <button class="chip" data-k="revolucion">Revolución</button>
+    <button class="chip" data-k="perdon">Perdón</button>
+    <button class="chip" data-k="deber">Deber</button>
+    <button class="chip" data-k="libertad">Libertad</button>
+  </div>
+  <div class="tarjeta" id="definicion" aria-live="polite" style="margin-top:1rem; min-height:8.5rem">
+    <h3>Elige un término</h3>
+    <p>Las definiciones aparecen aquí al pulsar cualquiera de las etiquetas.</p>
+  </div>
+</section>
+
+<section id="cita">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">06 · Cita destacada</span>
+    <h2>Ser amado a pesar de uno mismo</h2>
+  </div>
+  <div class="cita-hero">
+    <blockquote>«La dicha suprema de la vida es la convicción de que somos amados, amados por nosotros mismos; mejor dicho, amados a pesar de nosotros mismos.»</blockquote>
+    <div class="autor">Victor Hugo · Los miserables, parte I, libro V, capítulo IV</div>
+    <p style="max-width:62ch;margin:1.6rem auto 0;color:var(--muted)">La frase aparece al hablar de la ceguera del obispo Myriel y de la felicidad de saberse querido sin condiciones. En la novela funciona como contrapunto de la mirada social: Valjean es condenado por lo que hizo, pero el obispo y Cosette lo quieren por lo que es capaz de llegar a ser.</p>
+  </div>
+</section>
+
+<section id="contexto">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">07 · Contexto</span>
+    <h2>De la Francia de 1832 al PDF de 2001</h2>
+    <p>Fechas para situar la novela, su autor y la edición que tienes en casa.</p>
+  </div>
+  <div class="timeline">
+    <div class="hito"><strong>1802</strong><p>Victor Hugo nace en Besançon. Su infancia transcurre entre los viajes de su padre militar y la influencia literaria de su madre.</p></div>
+    <div class="hito"><strong>1832</strong><p>La insurrección republicana de junio deja cientos de muertos en París. Hugo la usa como base de la barricada de la calle Saint-Denis.</p></div>
+    <div class="hito"><strong>1848</strong><p>La revolución de febrero derriba la monarquía de Luis Felipe. Hugo se acerca a la república y años después se exilia tras el golpe de Luis Napoleón.</p></div>
+    <div class="hito"><strong>1862</strong><p>Publica <em>Los miserables</em> en Bruselas y París. La novela conoce un éxito inmediato y se convierte en una de las obras centrales del siglo XIX.</p></div>
+    <div class="hito"><strong>1885</strong><p>Muere en París. Su funeral reúne a una multitud y se convierte en una manifestación pública de duelo nacional.</p></div>
+    <div class="hito"><strong>2001-2022</strong><p>El PDF de 305 páginas se crea a partir de un documento Word y se modifica en 2022. No indica traductor, editorial ni licencia.</p></div>
+    <div class="hito"><strong>Hoy</strong><p>La biblioteca ofrece una guía original y el texto completo bajo autorización del usuario, con el aviso sobre la edición.</p></div>
+  </div>
+</section>
+
+<section id="texto">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">08 · Texto completo</span>
+    <h2>Sobre el PDF incluido</h2>
+    <p>El archivo de 305 páginas contiene las cinco partes de la novela en castellano, desde Fantina hasta la muerte de Jean Valjean.</p>
+  </div>
+  <div class="rejilla cols-2">
+    <article class="tarjeta">
+      <span class="etiqueta">PDF disponible</span>
+      <h3>Los miserables · texto completo</h3>
+      <p>PDF de 305 páginas creado en 2001 y modificado en 2022. Conserva las cinco partes y el desenlace, pero no indica traductor, editorial ni licencia de redistribución. La extensión y el número de divisiones sugieren una versión abreviada o condensada del original.</p>
+      <div class="botones">
+        <a class="btn primary" href="los_miserables.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+        <a class="btn" href="https://es.wikipedia.org/wiki/Los_miserables" target="_blank" rel="noopener">Datos sobre la obra ↗</a>
+      </div>
+    </article>
+    <article class="tarjeta">
+      <span class="etiqueta">Derechos y fuente</span>
+      <h3>Novela libre, traducción sin créditos</h3>
+      <p>El texto original de Victor Hugo es de dominio público. Esta traducción castellana no está identificada y el PDF no declara licencia; por tanto, no se presume que la versión sea libre. Se publica aquí únicamente con la autorización confirmada del usuario para esta biblioteca.</p>
+      <p class="frase">Si localizas al traductor o a la editorial, añade el crédito y revisa las condiciones de reutilización.</p>
+    </article>
+  </div>
+  <p class="aviso"><strong>Nota:</strong> la guía es una elaboración original. Solo se cita una frase breve; no reproduce capítulos ni sustituye la lectura de la novela.</p>
+</section>
+
+<section id="notas">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">09 · Tu espacio</span>
+    <h2>Mis notas de lectura</h2>
+    <p>Escribe aquí tus citas, dudas o ideas. El contenido se guarda automáticamente en este navegador y puedes descargarlo como texto.</p>
+  </div>
+  <textarea id="area-notas" placeholder="Ej.: ¿qué cambia en Valjean cuando el obispo le regala los candelabros?&#10;¿por qué Javert no puede aceptar que un presidiario sea mejor que él?"></textarea>
+  <div class="botones">
+    <button id="descargar">⬇ Descargar notas (.txt)</button>
+    <button id="borrar">Borrar notas</button>
+  </div>
+  <div class="guardado" id="estado-notas"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Los miserables · guía interactiva.</strong> Resúmenes, definiciones y análisis originales para orientar la lectura de Victor Hugo. Respeta la edición y la traducción que utilices.</p>
+    <p><a href="../../index.html">← Volver a la biblioteca</a> · Hecho con HTML, CSS y JavaScript sin dependencias externas.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  /* Tema compartido con la portada */
+  const guardarTema = t => { try{ localStorage.setItem('biblioteca-tema', t); }catch(e){} };
+  let tema = 'claro';
+  try{ tema = localStorage.getItem('biblioteca-tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro'); }catch(e){}
+  function aplicarTema(){
+    document.documentElement.dataset.theme = tema === 'oscuro' ? 'dark' : 'light';
+    $('#tema').textContent = tema === 'oscuro' ? '☀ Modo día' : '◐ Modo noche';
+    dibujarEscena();
+  }
+  $('#tema').addEventListener('click', () => { tema = tema === 'oscuro' ? 'claro' : 'oscuro'; guardarTema(tema); aplicarTema(); });
+  $('#imprimir').addEventListener('click', () => print());
+
+  /* Progreso y navegación */
+  const barra = $('#barra-progreso');
+  function actualizarProgreso(){
+    const h = document.documentElement;
+    const total = h.scrollHeight - h.clientHeight;
+    barra.style.width = (total > 0 ? (h.scrollTop / total) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', actualizarProgreso, {passive:true});
+  addEventListener('resize', actualizarProgreso);
+  actualizarProgreso();
+
+  const enlaces = $$('nav.barra a');
+  const observer = new IntersectionObserver(entradas => {
+    entradas.forEach(e => {
+      if(e.isIntersecting){
+        enlaces.forEach(a => a.classList.toggle('activo', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, {rootMargin:'-25% 0px -65% 0px'});
+  $$('main section').forEach(s => observer.observe(s));
+
+  /* Animación: tejados de París con una ventana iluminada y humo */
+  const canvas = $('#escena'), ctx = canvas.getContext('2d');
+  const btnAnim = $('#animacion');
+  let enMarcha = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t = 0;
+  aplicarTema();
+  btnAnim.textContent = enMarcha ? '❚❚ Pausar' : '▶ Reanudar';
+  btnAnim.addEventListener('click', () => {
+    enMarcha = !enMarcha;
+    btnAnim.textContent = enMarcha ? '❚❚ Pausar' : '▶ Reanudar';
+    if(enMarcha) requestAnimationFrame(bucle);
+  });
+
+  function colores(){
+    const oscuro = document.documentElement.dataset.theme === 'dark';
+    return oscuro
+      ? {fondo:'#14171c',luna:'#e8e2cf',halo:'rgba(157,184,212,.18)',tejado:'#222933',tejado2:'#1b2129',pared:'#2b333e',ventana:'#e0b46a',chimenea:'#161b22',humo:'rgba(150,160,175,.20)',tinta:'#b4bac4',barricada:'#0f1216'}
+      : {fondo:'#dfe2e4',luna:'#fbf6e8',halo:'rgba(154,107,47,.16)',tejado:'#8d95a0',tejado2:'#7a838f',pared:'#a9afb6',ventana:'#c9923d',chimenea:'#6c747e',humo:'rgba(255,255,255,.50)',tinta:'#5c636d',barricada:'#4a4f56'};
+  }
+  function dibujarEscena(){
+    if(!ctx) return;
+    const c = colores(), W = canvas.width, H = canvas.height;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle=c.fondo; ctx.fillRect(0,0,W,H);
+
+    // Luna y halo
+    const g=ctx.createRadialGradient(490,86,6,490,86,70);
+    g.addColorStop(0,c.halo); g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(490,86,70,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle=c.luna; ctx.beginPath(); ctx.arc(490,86,24,0,Math.PI*2); ctx.fill();
+
+    // Estrellas
+    for(let i=0;i<14;i++){
+      const x=(i*97+31)%W, y=22+(i*53)%120;
+      ctx.globalAlpha=0.35+0.35*Math.sin(t*0.03+i);
+      ctx.fillStyle=c.tinta; ctx.fillRect(x,y,2,2);
+    }
+    ctx.globalAlpha=1;
+
+    // Tejados de fondo
+    ctx.fillStyle=c.tejado2;
+    ctx.beginPath();
+    ctx.moveTo(0,250); ctx.lineTo(70,214); ctx.lineTo(150,246); ctx.lineTo(220,206);
+    ctx.lineTo(300,244); ctx.lineTo(380,200); ctx.lineTo(455,238); ctx.lineTo(540,208);
+    ctx.lineTo(640,244); ctx.lineTo(640,330); ctx.lineTo(0,330); ctx.closePath(); ctx.fill();
+
+    // Edificio principal
+    ctx.fillStyle=c.pared; ctx.fillRect(212,246,206,96);
+    ctx.fillStyle=c.tejado;
+    ctx.beginPath(); ctx.moveTo(198,246); ctx.lineTo(315,186); ctx.lineTo(432,246); ctx.closePath(); ctx.fill();
+    // Chimeneas
+    ctx.fillStyle=c.chimenea; ctx.fillRect(244,206,20,40); ctx.fillRect(362,198,22,48);
+    ctx.fillStyle=c.tejado; ctx.fillRect(240,200,28,8); ctx.fillRect(358,192,30,8);
+
+    // Ventana iluminada con parpadeo
+    const brillo=0.72+Math.sin(t*0.06)*0.20;
+    ctx.globalAlpha=brillo; ctx.fillStyle=c.ventana; ctx.fillRect(292,270,34,42); ctx.globalAlpha=1;
+    ctx.fillStyle=c.tejado; ctx.fillRect(308,270,2,42); ctx.fillRect(292,289,34,2);
+
+    // Otras ventanas apagadas
+    ctx.fillStyle=c.tejado2; ctx.fillRect(246,272,22,26); ctx.fillRect(360,272,22,26);
+
+    // Humo de chimeneas
+    for(let i=0;i<3;i++){
+      const x=((t*0.35 + i*150) % (W+180)) - 90;
+      const y=176+i*18;
+      ctx.fillStyle=c.humo;
+      ctx.beginPath(); ctx.ellipse(x,y,70,15,0,0,Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x+42,y+6,40,11,0,0,Math.PI*2); ctx.fill();
+    }
+
+    // Barricada al pie
+    ctx.fillStyle=c.barricada;
+    for(let i=0;i<11;i++){
+      const x=54+i*52, y=342+((i%3)*8);
+      ctx.beginPath(); ctx.moveTo(x,y-34); ctx.lineTo(x+46,y-12); ctx.lineTo(x+40,y+22); ctx.lineTo(x,y+18); ctx.closePath(); ctx.fill();
+    }
+    ctx.fillRect(0,372,640,48);
+
+    // Farol
+    const luz=ctx.createRadialGradient(120,300,2,120,300,54);
+    luz.addColorStop(0,'rgba(224,180,106,.55)'); luz.addColorStop(1,'rgba(224,180,106,0)');
+    ctx.fillStyle=luz; ctx.beginPath(); ctx.arc(120,300,54,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle=c.chimenea; ctx.fillRect(117,282,6,52);
+    ctx.fillStyle=c.ventana; ctx.beginPath(); ctx.arc(120,278,10,0,Math.PI*2); ctx.fill();
+
+    ctx.fillStyle=c.tinta; ctx.font='15px system-ui,sans-serif';
+    ctx.fillText('París, 1832 · cinco partes, una conciencia', 24, 32);
+  }
+  function bucle(){
+    if(!enMarcha) return;
+    t += 1;
+    dibujarEscena();
+    requestAnimationFrame(bucle);
+  }
+  if(ctx){ if(enMarcha) requestAnimationFrame(bucle); else dibujarEscena(); }
+  addEventListener('resize', dibujarEscena);
+
+  /* Conceptos */
+  const definiciones = {
+    justicia:['Justicia','Orden social y ley, pero también reparación. La novela contrapone la justicia legal, que castiga sin mirar el contexto, a una justicia moral que atiende a la dignidad de las personas.'],
+    misericordia:['Misericordia','Actitud del obispo Myriel: acoge, perdona y devuelve la libertad sin negar la falta. No borra el daño, pero impide que la persona quede reducida a él.'],
+    redencion:['Redención','Proceso por el que Valjean intenta vivir de otro modo. No es un momento único: es una serie de decisiones, promesas cumplidas y renuncias que dura toda la novela.'],
+    ley:['Ley','Conjunto de normas que Javert identifica con la verdad absoluta. La novela muestra que la ley puede proteger el orden y, al mismo tiempo, ser incapaz de ver la injusticia que lo sostiene.'],
+    pobreza:['Pobreza','Condición material y moral que recorre el título. Fantina, Cosette y Gavroche sufren la falta de dinero; Thénardier representa una pobreza que se vuelve egoísmo y violencia.'],
+    amor:['Amor','Fuerza que repara vínculos rotos. El amor de Valjean por Cosette, el de Cosette y Marius y la compasión del obispo muestran que el afecto puede ser una forma de justicia.'],
+    revolucion:['Revolución','Insurrección de junio de 1832 y proyecto republicano de los Amigos del ABC. La novela admira el ideal, pero no oculta el coste humano de la barricada.'],
+    perdon:['Perdón','Gestos que interrumpen la cadena del castigo: el obispo con Valjean, Valjean con Javert. Perdonar no significa olvidar, sino negarse a devolver el mal recibido.'],
+    deber:['Deber','Obligación que cada personaje interpreta de forma distinta. Javert obedece a la ley; Valjean, a la promesa hecha a Fantina; Marius, a sus ideas y a Cosette.'],
+    libertad:['Libertad','Salida del presidio, pero también posibilidad de elegir y de ser tratado como persona. La novela pregunta qué libertad existe sin dinero, educación ni reconocimiento social.']
+  };
+  $$('#chips .chip').forEach(chip => chip.addEventListener('click', () => {
+    $$('#chips .chip').forEach(c => c.classList.remove('activo'));
+    chip.classList.add('activo');
+    const d = definiciones[chip.dataset.k];
+    $('#definicion').innerHTML = '<h3>' + d[0] + '</h3><p>' + d[1] + '</p>';
+  }));
+
+  /* Progreso de lectura */
+  const checks = $$('.cap-check');
+  const checkGeneral = $('#check-general');
+  const clave = 'miserables-leidos';
+  let leidos = {};
+  try{ leidos = JSON.parse(localStorage.getItem(clave) || '{}'); }catch(e){ leidos = {}; }
+  function sincronizar(){
+    checks.forEach(c => c.checked = !!leidos[c.value]);
+    checkGeneral.checked = !!leidos.general;
+    const n = Object.values(leidos).filter(Boolean).length;
+    $('#progreso-leido').textContent = 'Progreso: ' + n + ' de 6 apartados';
+  }
+  function guardarProgreso(){
+    leidos = {};
+    checks.forEach(c => { if(c.checked) leidos[c.value] = true; });
+    if(checkGeneral.checked) leidos.general = true;
+    try{ localStorage.setItem(clave, JSON.stringify(leidos)); }catch(e){}
+    sincronizar();
+  }
+  checks.forEach(c => c.addEventListener('change', guardarProgreso));
+  checkGeneral.addEventListener('change', guardarProgreso);
+  sincronizar();
+
+  /* Notas personales */
+  const area = $('#area-notas'), estado = $('#estado-notas');
+  try{ area.value = localStorage.getItem('miserables-notas') || ''; }catch(e){}
+  let temporizador;
+  area.addEventListener('input', () => {
+    clearTimeout(temporizador);
+    estado.textContent = 'Escribiendo…';
+    temporizador = setTimeout(() => {
+      try{ localStorage.setItem('miserables-notas', area.value); estado.textContent = 'Guardado ✔'; }
+      catch(e){ estado.textContent = 'No se pudo guardar en este navegador.'; }
+    }, 400);
+  });
+  $('#descargar').addEventListener('click', () => {
+    const blob = new Blob([area.value], {type:'text/plain;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'mis-notas-los-miserables.txt';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  $('#borrar').addEventListener('click', () => {
+    if(!confirm('¿Borrar todas las notas guardadas?')) return;
+    area.value = '';
+    try{ localStorage.removeItem('miserables-notas'); }catch(e){}
+    estado.textContent = 'Notas borradas.';
+  });
+})();
+</script>
+</body>
+</html>
