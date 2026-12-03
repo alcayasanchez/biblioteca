@@ -404,5 +404,23 @@ window.CATALOGO = [
     pdfLabel: "Abrir PDF ↗",
     pdfNota: "Castellano · 57 páginas · edición sin traductor identificado; difusión autorizada en esta biblioteca",
     destacado: true
+  },
+  {
+    id: "orgullo-y-prejuicio",
+    titulo: "Orgullo y prejuicio",
+    autor: "Jane Austen",
+    anio: "1813",
+    genero: "Novela",
+    tipo: "Guía interactiva",
+    descripcion: "Los 61 capítulos en cinco bloques, los personajes, las reglas del matrimonio y la reputación, el contexto y notas personales.",
+    resumen: "Elizabeth Bennet conoce a Fitzwilliam Darcy en un baile de Meryton y lo considera orgulloso y distante. Entre malentendidos, cartas y una fuga que amenaza a su familia, ambos descubren que la primera impresión puede ser tan engañosa como el prejuicio que la sostiene.",
+    etiquetas: ["Clásico inglés", "Novela de costumbres", "Autorizada"],
+    portada: "💌",
+    color: ["#7a3b47", "#a67c3d"],
+    ruta: "libros/orgullo-y-prejuicio/index.html",
+    pdf: "libros/orgullo-y-prejuicio/orgullo_y_prejuicio.pdf",
+    pdfLabel: "Abrir PDF ↗",
+    pdfNota: "Castellano · 260 páginas · edición sin traductor identificado; difusión autorizada en esta biblioteca",
+    destacado: true
   }
 ];

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orgullo y prejuicio · Biblioteca digital</title>
+<meta name="description" content="Guía interactiva de Orgullo y prejuicio, de Jane Austen: los 61 capítulos en cinco bloques, personajes, temas, contexto y notas sobre el texto completo.">
+<style>
+  :root{
+    --bg:#f6f2ea; --bg2:#e9e1d2; --card:#fffdf8; --ink:#2b2627; --muted:#6f6563;
+    --accent:#7a3b47; --accent2:#a67c3d; --line:#ded3c1; --shadow:0 10px 30px rgba(90,60,50,.10);
+    --radius:16px; --max:1080px;
+  }
+  [data-theme="dark"]{
+    --bg:#1b1719; --bg2:#262023; --card:#2b2528; --ink:#f0e9e6; --muted:#c0b1ac;
+    --accent:#d594a0; --accent2:#d4b06f; --line:#463b3e; --shadow:0 10px 30px rgba(0,0,0,.38);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:92px}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif; line-height:1.7;
+    transition:background .25s,color .25s}
+  h1,h2,h3,.ui{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  h2{font-size:1.9rem; line-height:1.2; margin:0 0 .6rem}
+  h3{margin:.2rem 0 .5rem; font-size:1.05rem}
+  p{margin:.7rem 0}
+  a{color:var(--accent)}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 1.2rem}
+  .eyebrow{font-family:system-ui,sans-serif; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; color:var(--accent2); font-weight:700}
+
+  #barra-progreso{position:fixed; top:0; left:0; height:4px; width:0; background:linear-gradient(90deg,var(--accent),var(--accent2)); z-index:100; transition:width .1s linear}
+
+  header.hero{position:relative; overflow:hidden; background:linear-gradient(160deg,var(--bg2),var(--bg) 65%); border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:2rem; align-items:center; padding:4.4rem 0 3.2rem}
+  .hero h1{font-size:clamp(2.3rem,5.5vw,4rem); line-height:1.03; margin:.4rem 0 .8rem; letter-spacing:-.03em}
+  .hero h1 em{color:var(--accent); font-style:normal}
+  .hero .lead{font-size:1.15rem; max-width:46ch; color:var(--muted)}
+  .botones{display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.6rem}
+  button,.btn{font:inherit; cursor:pointer; border-radius:999px; border:1px solid var(--line); padding:.55rem 1.05rem; background:var(--card); color:var(--ink); font-size:.9rem; text-decoration:none; display:inline-block; transition:transform .15s,border-color .15s}
+  button:hover,.btn:hover{transform:translateY(-2px); border-color:var(--accent)}
+  button.primary,.btn.primary{background:var(--accent); color:#fff; border-color:var(--accent)}
+  [data-theme="dark"] button.primary,[data-theme="dark"] .btn.primary{color:#1b1719}
+  .lienzo-marco{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:.8rem}
+  canvas{display:block; width:100%; height:auto; border-radius:10px}
+  .lienzo-controles{display:flex; justify-content:space-between; align-items:center; gap:.5rem; margin-top:.55rem}
+  .lienzo-controles small{color:var(--muted); font-family:system-ui,sans-serif}
+
+  .aviso{margin:1.6rem 0 0; padding:.9rem 1.1rem; border-left:4px solid var(--accent2); background:var(--card); border-radius:0 12px 12px 0; font-size:.92rem; color:var(--muted)}
+
+  nav.barra{position:sticky; top:0; z-index:50; background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  nav.barra ul{display:flex; gap:.25rem; list-style:none; margin:0; padding:.55rem 0; overflow-x:auto; scrollbar-width:none}
+  nav.barra ul::-webkit-scrollbar{display:none}
+  nav.barra a{white-space:nowrap; text-decoration:none; color:var(--muted); font-family:system-ui,sans-serif; font-size:.85rem; padding:.45rem .75rem; border-radius:999px}
+  nav.barra a:hover,nav.barra a.activo{background:var(--card); color:var(--accent)}
+
+  section{padding:4rem 0 1rem}
+  section+section{border-top:1px solid var(--line)}
+  .cabecera-seccion{margin-bottom:1.8rem}
+  .cabecera-seccion p{color:var(--muted); max-width:70ch}
+  .rejilla{display:grid; gap:1rem}
+  .cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:850px){.hero-grid,.cols-2,.cols-3,.cols-4{grid-template-columns:1fr}}
+  @media(min-width:851px) and (max-width:1050px){.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  .tarjeta{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:1.3rem; box-shadow:var(--shadow)}
+  .tarjeta.num{position:relative; overflow:hidden}
+  .tarjeta.num .numero{font-family:system-ui,sans-serif; font-size:3.2rem; font-weight:800; line-height:1; color:var(--accent); opacity:.18; position:absolute; right:1rem; top:.6rem}
+  .tarjeta p{font-size:.93rem; color:var(--muted); margin-bottom:0}
+  .etiqueta{display:inline-block; font-family:system-ui,sans-serif; font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; font-weight:700; color:var(--accent2); margin-bottom:.4rem}
+  .concepto{text-align:center}
+  .concepto .icono{font-size:2.2rem; display:block; margin-bottom:.3rem}
+
+  details.cap{background:var(--card); border:1px solid var(--line); border-radius:14px; margin-bottom:.8rem; overflow:hidden}
+  details.cap summary{cursor:pointer; list-style:none; padding:1.1rem 1.2rem; display:flex; align-items:center; gap:.9rem; font-family:system-ui,sans-serif; font-weight:650}
+  details.cap summary::-webkit-details-marker{display:none}
+  details.cap summary::after{content:"＋"; margin-left:auto; color:var(--accent); font-size:1.2rem}
+  details.cap[open] summary::after{content:"－"}
+  details.cap summary .cifra{background:var(--accent); color:#fff; border-radius:8px; min-width:2rem; height:2rem; display:grid; place-items:center; font-size:.85rem}
+  [data-theme="dark"] details.cap summary .cifra{color:#1b1719}
+  .cuerpo-cap{padding:0 1.2rem 1.3rem}
+  .cuerpo-cap ul{padding-left:1.2rem}
+  .cuerpo-cap li{margin:.35rem 0}
+  .frase{border-left:3px solid var(--accent2); padding:.4rem 0 .4rem 1rem; margin:1.1rem 0; font-style:italic; color:var(--muted)}
+
+  .chip{border:1px solid var(--line); background:var(--card); border-radius:999px; padding:.5rem 1rem; cursor:pointer; font-family:system-ui,sans-serif; font-size:.87rem}
+  .chip:hover,.chip.activo{border-color:var(--accent); color:var(--accent)}
+  #definicion{margin-top:1rem; min-height:8.5rem}
+  #definicion h3{color:var(--accent); font-size:1.2rem}
+
+  .cita-hero{text-align:center; padding:2.5rem 1.5rem; border-radius:var(--radius); background:linear-gradient(145deg,var(--card),var(--bg2)); border:1px solid var(--line)}
+  .cita-hero blockquote{font-size:clamp(1.5rem,3.5vw,2.3rem); line-height:1.3; margin:0; font-style:italic}
+  .cita-hero .autor{font-family:system-ui,sans-serif; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-top:1.2rem}
+
+  .timeline{position:relative; padding-left:1.8rem; margin-top:1.5rem}
+  .timeline::before{content:""; position:absolute; left:.4rem; top:.4rem; bottom:.4rem; width:2px; background:var(--line)}
+  .hito{position:relative; margin-bottom:1.4rem}
+  .hito::before{content:""; position:absolute; left:-1.58rem; top:.6rem; width:12px; height:12px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px var(--bg)}
+  .hito strong{font-family:system-ui,sans-serif; color:var(--accent)}
+  .hito p{margin:.15rem 0; color:var(--muted); font-size:.93rem}
+
+  textarea{width:100%; min-height:190px; resize:vertical; padding:1rem; border-radius:14px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-family:Georgia,serif; font-size:1rem; line-height:1.6}
+  .guardado{font-family:system-ui,sans-serif; font-size:.8rem; color:var(--muted); min-height:1.2rem}
+
+  footer{padding:3rem 0 4rem; color:var(--muted); font-size:.88rem; border-top:1px solid var(--line); margin-top:3rem}
+  footer a{color:var(--accent)}
+  .progreso-leido{font-family:system-ui,sans-serif; font-size:.85rem; color:var(--muted); margin-top:.8rem}
+  .check-leido{display:flex; gap:.5rem; align-items:center; font-family:system-ui,sans-serif; font-size:.85rem; color:var(--muted); margin-top:1rem; cursor:pointer}
+
+  @media print{nav.barra,.botones,.lienzo-marco,#notas,#barra-progreso{display:none!important} section{padding:1.5rem 0;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="barra-progreso" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Novela · Clásico inglés · 1813</span>
+      <h1><em>Orgullo y prejuicio</em></h1>
+      <p class="lead">Guía interactiva para leer la novela de Jane Austen: cómo una primera impresión se convierte en prejuicio, cómo una carta lo cambia todo y por qué el matrimonio era también una cuestión de dinero.</p>
+      <div class="botones">
+        <a class="btn" href="../../index.html">← Biblioteca</a>
+        <a class="btn primary ui" href="orgullo_y_prejuicio.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+        <a class="btn ui" href="#intro">Empezar la lectura ↓</a>
+        <button id="tema" aria-label="Cambiar tema">◐ Modo noche</button>
+        <button id="imprimir" aria-label="Imprimir documento">⎙ Imprimir</button>
+      </div>
+      <p class="aviso"><strong>Sobre la edición:</strong> la novela de Jane Austen está en dominio público, pero este PDF de 260 páginas no indica traductor ni licencia de redistribución. Se publica aquí con la autorización confirmada del usuario para esta biblioteca; si reutilizas el archivo, conserva la atribución a Austen y añade el crédito de la traducción cuando la identifiques.</p>
+    </div>
+    <div class="lienzo-marco">
+      <canvas id="escena" width="640" height="420" role="img" aria-label="Animación de una carta que se escribe sola y termina con un sello de cera"></canvas>
+      <div class="lienzo-controles">
+        <small>«Una carta puede cambiar una primera impresión» · capítulo XXXV</small>
+        <button id="animacion">❚❚ Pausar</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="barra" aria-label="Navegación por secciones">
+  <div class="wrap">
+    <ul>
+      <li><a href="#intro">La novela</a></li>
+      <li><a href="#estructura">Estructura</a></li>
+      <li><a href="#personas">Personajes</a></li>
+      <li><a href="#rutas">Rutas de lectura</a></li>
+      <li><a href="#conceptos">Conceptos</a></li>
+      <li><a href="#cita">Cita</a></li>
+      <li><a href="#contexto">Contexto</a></li>
+      <li><a href="#texto">Texto completo</a></li>
+      <li><a href="orgullo_y_prejuicio.pdf" target="_blank" rel="noopener">PDF ↗</a></li>
+      <li><a href="#notas">Mis notas</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="intro">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">01 · El punto de partida</span>
+    <h2>Una frase irónica para empezar</h2>
+    <p><em>Orgullo y prejuicio</em> se publicó en 1813 y sigue siendo una de las novelas más leídas de la literatura inglesa. Jane Austen cuenta la historia de Elizabeth Bennet y Fitzwilliam Darcy, pero también la de una familia con cinco hijas que necesita casarlas para asegurar su futuro. La voz narradora observa con ironía las reglas del matrimonio, la propiedad y la reputación.</p>
+  </div>
+  <div class="rejilla cols-2">
+    <article class="tarjeta">
+      <span class="etiqueta">Tema central</span>
+      <h3>Juzgar y corregir el juicio</h3>
+      <p>Elizabeth se fía de su primera impresión y de la versión de Wickham; Darcy parece orgulloso y distante. La novela muestra cómo ambos revisan lo que creían saber del otro. El aprendizaje no consiste en no juzgar, sino en aceptar que el juicio puede estar equivocado.</p>
+    </article>
+    <article class="tarjeta">
+      <span class="etiqueta">Clave de lectura</span>
+      <h3>El matrimonio como institución</h3>
+      <p>En la Inglaterra de Austen, casarse no era solo una decisión sentimental: afectaba a la casa, la renta, la herencia y el lugar social de toda la familia. La novela compara uniones por interés, por conveniencia y por afecto.</p>
+    </article>
+  </div>
+  <p class="frase">La ironía de la primera frase no elimina el problema: lo convierte en el centro de la novela. Austen se ríe de una verdad social que sus personajes no pueden ignorar.</p>
+</section>
+
+<section id="estructura">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">02 · Mapa de la obra</span>
+    <h2>61 capítulos, cinco grandes movimientos</h2>
+    <p>La edición original se dividió en tres volúmenes; este PDF presenta los capítulos seguidos, sin títulos internos. Para orientarse, la guía los agrupa en cinco tramos y señala los giros principales.</p>
+  </div>
+  <div class="rejilla cols-4">
+    <article class="tarjeta num"><span class="numero">61</span><span class="etiqueta">Capítulos</span><h3>De Meryton a Pemberley</h3><p>La novela alterna bailes, visitas, cartas y conversaciones; cada escena mide el pulso de las relaciones.</p></article>
+    <article class="tarjeta num"><span class="numero">1813</span><span class="etiqueta">Publicación</span><h3>«By a Lady»</h3><p>Se publicó en enero sin el nombre de Austen en la portada. La autora ya había publicado <em>Sentido y sensibilidad</em> en 1811.</p></article>
+    <article class="tarjeta num"><span class="numero">5</span><span class="etiqueta">Bloques</span><h3>Una curva de malentendidos</h3><p>Presentación, primer rechazo, carta, crisis de Lydia y reconciliación final.</p></article>
+    <article class="tarjeta num"><span class="numero">3</span><span class="etiqueta">Propuestas</span><h3>Collins, Darcy y Darcy</h3><p>El señor Collins propone a Elizabeth; Darcy lo hace dos veces. Cada propuesta revela una idea distinta de matrimonio.</p><label class="check-leido"><input type="checkbox" id="check-general"> He repasado la estructura</label></article>
+  </div>
+  <div class="progreso-leido" id="progreso-leido">Progreso: 0 de 6 apartados</div>
+</section>
+
+<section id="personas">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">03 · Personajes</span>
+    <h2>La familia, los vecinos y los recién llegados</h2>
+    <p>La novela construye su comedia social con un reparto pequeño pero muy preciso. Estas fichas sitúan a los principales sin sustituir la lectura.</p>
+  </div>
+  <div class="rejilla cols-4">
+    <article class="tarjeta concepto"><span class="icono">📖</span><span class="etiqueta">Protagonista</span><h3>Elizabeth Bennet</h3><p>La segunda de las hermanas. Inteligente, irónica y segura de su criterio; aprende que su primera impresión de Darcy también era un prejuicio.</p></article>
+    <article class="tarjeta concepto"><span class="icono">🏛️</span><span class="etiqueta">Protagonista</span><h3>Fitzwilliam Darcy</h3><p>Dueño de Pemberley y sobrino de lady Catherine. Su reserva parece orgullo; sus actos posteriores muestran lealtad y sentido del deber.</p></article>
+    <article class="tarjeta concepto"><span class="icono">🌿</span><span class="etiqueta">Hermana mayor</span><h3>Jane Bennet</h3><p>La mayor, serena y bondadosa. Tiende a ver lo mejor de los demás y a ocultar sus sentimientos, lo que facilita el malentendido con Bingley.</p></article>
+    <article class="tarjeta concepto"><span class="icono">🤝</span><span class="etiqueta">Pretendiente</span><h3>Charles Bingley</h3><p>Joven rico y afable que alquila Netherfield. Se enamora de Jane, pero su confianza en Darcy y en su hermana lo vuelve fácil de manipular.</p></article>
+    <article class="tarjeta concepto"><span class="icono">🎖️</span><span class="etiqueta">Oficial</span><h3>George Wickham</h3><p>Militar encantador que cuenta una versión falsa de su relación con Darcy. Su fuga con Lydia pone en peligro la reputación de toda la familia.</p></article>
+    <article class="tarjeta concepto"><span class="icono">💃</span><span class="etiqueta">Hermana menor</span><h3>Lydia Bennet</h3><p>La más joven, impulsiva y acostumbrada a la indulgencia. Vive el cortejo como una diversión hasta que su fuga con Wickham revela sus consecuencias.</p></article>
+    <article class="tarjeta concepto"><span class="icono">🕰️</span><span class="etiqueta">Padre</span><h3>Señor Bennet</h3><p>Hombre irónico y retirado que prefiere observar y burlarse antes que intervenir. Quiere a Elizabeth, pero su pasividad deja desprotegida a la familia.</p></article>
+    <article class="tarjeta concepto"><span class="icono">🫖</span><span class="etiqueta">Madre</span><h3>Señora Bennet</h3><p>Obsesionada con casar a sus hijas, interpreta cualquier novedad como una oportunidad matrimonial. Su comicidad no oculta la ansiedad económica que la mueve.</p></article>
+  </div>
+</section>
+
+<section id="rutas">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">04 · Rutas de lectura</span>
+    <h2>Cinco tramos para seguir la novela</h2>
+    <p>Pulsa cada bloque para ver un resumen propio. Los números remiten a los capítulos del PDF.</p>
+  </div>
+
+  <details class="cap" open>
+    <summary><span class="cifra">1-12</span> Netherfield y la primera impresión</summary>
+    <div class="cuerpo-cap">
+      <ul>
+        <li><strong>Cap. 1-2:</strong> Bingley alquila Netherfield; la señora Bennet quiere casar a una hija y el señor Bennet acaba visitando al nuevo vecino.</li>
+        <li><strong>Cap. 3:</strong> en el baile de Meryton, Darcy rechaza bailar con Elizabeth y la ofende; Bingley baila con Jane.</li>
+        <li><strong>Cap. 4-6:</strong> crece la atracción entre Jane y Bingley; Elizabeth acumula motivos contra Darcy. Charlotte le aconseja a Jane mostrar más afecto.</li>
+        <li><strong>Cap. 7-12:</strong> Jane enferma en Netherfield y Elizabeth la cuida. Darcy empieza a admirar a Elizabeth; Caroline Bingley se burla de la familia Bennet.</li>
+      </ul>
+      <p class="frase">La novela instala desde el inicio la distancia entre lo que parece y lo que se sabe. La primera impresión no es neutral: está cargada de clase, gestos y rumores.</p>
+      <label class="check-leido"><input type="checkbox" class="cap-check" value="ruta1"> He leído este bloque</label>
+    </div>
+  </details>
+
+  <details class="cap">
+    <summary><span class="cifra">13-26</span> Collins, Wickham y la decepción</summary>
+    <div class="cuerpo-cap">
+      <ul>
+        <li><strong>Cap. 13-15:</strong> llega el señor Collins, heredero de Longbourn, decidido a casarse con una Bennet; aparece Wickham.</li>
+        <li><strong>Cap. 16-18:</strong> Wickham cuenta que Darcy le negó su herencia; en el baile de Netherfield, Elizabeth observa a Darcy y Collins se ridiculiza.</li>
+        <li><strong>Cap. 19-22:</strong> Collins propone a Elizabeth, es rechazado y se casa con Charlotte Lucas; Elizabeth no entiende esa elección.</li>
+        <li><strong>Cap. 23-26:</strong> Caroline insinúa que Bingley no volverá; Jane sufre en silencio. Elizabeth visita a Charlotte y el interés de Wickham se enfría.</li>
+      </ul>
+      <p class="frase">El relato de Wickham parece explicar el carácter de Darcy, pero es una versión interesada. La novela advierte contra aceptar una historia porque resulte agradable.</p>
+      <label class="check-leido"><input type="checkbox" class="cap-check" value="ruta2"> He leído este bloque</label>
+    </div>
+  </details>
+
+  <details class="cap">
+    <summary><span class="cifra">27-42</span> Rosings y la carta de Darcy</summary>
+    <div class="cuerpo-cap">
+      <ul>
+        <li><strong>Cap. 27-32:</strong> Elizabeth viaja a Hunsford; conoce a lady Catherine, al coronel Fitzwilliam y vuelve a encontrarse con Darcy en Rosings.</li>
+        <li><strong>Cap. 33-35:</strong> Fitzwilliam revela que Darcy separó a Bingley de Jane; Darcy propone matrimonio y Elizabeth lo rechaza; él responde con una carta.</li>
+        <li><strong>Cap. 36-38:</strong> Elizabeth relee la carta y reconstruye su juicio sobre Wickham y Darcy; vuelve a Longbourn.</li>
+        <li><strong>Cap. 39-42:</strong> Lydia se va a Brighton; Elizabeth recorre Derbyshire con los Gardiner y se prepara la visita a Pemberley.</li>
+      </ul>
+      <p class="frase">La carta del capítulo XXXV es el eje moral de la novela: obliga a Elizabeth a separar los hechos de la versión que había aceptado.</p>
+      <label class="check-leido"><input type="checkbox" class="cap-check" value="ruta3"> He leído este bloque</label>
+    </div>
+  </details>
+
+  <details class="cap">
+    <summary><span class="cifra">43-52</span> Pemberley y la crisis de Lydia</summary>
+    <div class="cuerpo-cap">
+      <ul>
+        <li><strong>Cap. 43-45:</strong> Elizabeth visita Pemberley y encuentra a un Darcy cordial; conoce a Georgiana y comprueba la hostilidad de Caroline.</li>
+        <li><strong>Cap. 46-48:</strong> Lydia huye con Wickham; Elizabeth regresa y la familia teme la ruina social. Se busca a la pareja.</li>
+        <li><strong>Cap. 49-50:</strong> el señor Gardiner y Darcy consiguen que Wickham se case con Lydia; se pagan deudas y se impone un acuerdo.</li>
+        <li><strong>Cap. 51-52:</strong> Lydia revela que Darcy estuvo en la boda; una carta de la señora Gardiner explica su intervención y su silencio.</li>
+      </ul>
+      <p class="frase">La reputación de las hermanas depende de un matrimonio reparador. Darcy actúa sin buscar reconocimiento, y eso cambia definitivamente la mirada de Elizabeth.</p>
+      <label class="check-leido"><input type="checkbox" class="cap-check" value="ruta4"> He leído este bloque</label>
+    </div>
+  </details>
+
+  <details class="cap">
+    <summary><span class="cifra">53-61</span> Segundas oportunidades</summary>
+    <div class="cuerpo-cap">
+      <ul>
+        <li><strong>Cap. 53-55:</strong> Bingley vuelve a Netherfield y propone matrimonio a Jane; Darcy acompaña la visita.</li>
+        <li><strong>Cap. 56:</strong> lady Catherine exige que Elizabeth renuncie a Darcy; Elizabeth se niega a prometerlo.</li>
+        <li><strong>Cap. 57-58:</strong> Collins escribe alarmado por el rumor; Darcy y Elizabeth hablan sin máscaras y llegan a un segundo compromiso.</li>
+        <li><strong>Cap. 59-61:</strong> reacciones familiares, la boda y un epílogo que reparte el futuro de Jane, Lydia, Kitty, Mary y los Darcy.</li>
+      </ul>
+      <p class="frase">El final no premia la primera impresión, sino la capacidad de revisarla. La felicidad llega cuando ambos dejan de defender una imagen de sí mismos.</p>
+      <label class="check-leido"><input type="checkbox" class="cap-check" value="ruta5"> He leído este bloque</label>
+    </div>
+  </details>
+</section>
+
+<section id="conceptos">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">05 · Vocabulario</span>
+    <h2>Las reglas del mundo de Austen</h2>
+    <p>Pulsa una etiqueta para ver una definición breve y su función en la novela.</p>
+  </div>
+  <div class="rejilla" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))" id="chips">
+    <button class="chip" data-k="orgullo">Orgullo</button>
+    <button class="chip" data-k="prejuicio">Prejuicio</button>
+    <button class="chip" data-k="matrimonio">Matrimonio</button>
+    <button class="chip" data-k="renta">Renta</button>
+    <button class="chip" data-k="propiedad">Propiedad</button>
+    <button class="chip" data-k="reputacion">Reputación</button>
+    <button class="chip" data-k="primera">Primera impresión</button>
+    <button class="chip" data-k="ironia">Ironía</button>
+    <button class="chip" data-k="carta">Carta</button>
+    <button class="chip" data-k="baile">Baile</button>
+  </div>
+  <div class="tarjeta" id="definicion" aria-live="polite" style="margin-top:1rem; min-height:8.5rem">
+    <h3>Elige un término</h3>
+    <p>Las definiciones aparecen aquí al pulsar cualquiera de las etiquetas.</p>
+  </div>
+</section>
+
+<section id="cita">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">06 · Cita destacada</span>
+    <h2>La verdad que abre la novela</h2>
+  </div>
+  <div class="cita-hero">
+    <blockquote>«Es una verdad mundialmente reconocida que un hombre soltero, poseedor de una gran fortuna, necesita una esposa»</blockquote>
+    <div class="autor">Jane Austen · Orgullo y prejuicio, capítulo I</div>
+    <p style="max-width:62ch;margin:1.6rem auto 0;color:var(--muted)">La frase imita el tono de una ley universal, pero describe una costumbre muy concreta: las familias con hijas necesitan asegurar su futuro mediante el matrimonio. La ironía está en llamar «verdad» a una expectativa social que beneficia a unos y presiona a otras.</p>
+  </div>
+</section>
+
+<section id="contexto">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">07 · Contexto</span>
+    <h2>De Steventon a la edición digital</h2>
+    <p>Fechas para situar la escritura, la publicación y el PDF que tienes en casa.</p>
+  </div>
+  <div class="timeline">
+    <div class="hito"><strong>1775</strong><p>Jane Austen nace en Steventon, Hampshire, en una familia de clase media rural.</p></div>
+    <div class="hito"><strong>1796-1797</strong><p>Escribe una primera versión titulada <em>First Impressions</em>, que no se publica.</p></div>
+    <div class="hito"><strong>1811</strong><p>Publica <em>Sentido y sensibilidad</em>; la novela se presenta como obra de «a Lady».</p></div>
+    <div class="hito"><strong>1813</strong><p>Aparece <em>Pride and Prejudice</em> en enero, también sin el nombre de la autora en la portada.</p></div>
+    <div class="hito"><strong>1817</strong><p>Muere a los 41 años. Sus novelas se reimprimen y consolidan su reputación durante el siglo XIX.</p></div>
+    <div class="hito"><strong>2020</strong><p>El PDF de 260 páginas se genera con Calibre; no incluye créditos de traducción ni licencia.</p></div>
+    <div class="hito"><strong>Hoy</strong><p>La biblioteca ofrece la guía original y el texto completo bajo autorización del usuario.</p></div>
+  </div>
+</section>
+
+<section id="texto">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">08 · Texto completo</span>
+    <h2>Sobre el PDF incluido</h2>
+    <p>El archivo de 260 páginas contiene la novela completa en castellano, dividida en 61 capítulos.</p>
+  </div>
+  <div class="rejilla cols-2">
+    <article class="tarjeta">
+      <span class="etiqueta">PDF disponible</span>
+      <h3>Orgullo y prejuicio · texto completo</h3>
+      <p>PDF de 260 páginas generado con Calibre en 2020. Incluye los 61 capítulos y el desenlace completo, pero no indica traductor, editorial ni licencia de redistribución.</p>
+      <div class="botones">
+        <a class="btn primary" href="orgullo_y_prejuicio.pdf" target="_blank" rel="noopener">Abrir PDF ↗</a>
+        <a class="btn" href="https://es.wikipedia.org/wiki/Orgullo_y_prejuicio" target="_blank" rel="noopener">Datos sobre la obra ↗</a>
+      </div>
+    </article>
+    <article class="tarjeta">
+      <span class="etiqueta">Derechos y fuente</span>
+      <h3>Novela libre, traducción sin créditos</h3>
+      <p>El texto original de Jane Austen es de dominio público. Esta traducción castellana no está identificada y el PDF no declara licencia; por tanto, no se presume que la versión sea libre. Se publica aquí únicamente con la autorización confirmada del usuario para esta biblioteca.</p>
+      <p class="frase">Si localizas al traductor o a la editorial, añade el crédito y revisa las condiciones de reutilización.</p>
+    </article>
+  </div>
+  <p class="aviso"><strong>Nota:</strong> la guía es una elaboración original. Solo se cita una frase breve; no reproduce capítulos ni sustituye la lectura de la novela.</p>
+</section>
+
+<section id="notas">
+  <div class="cabecera-seccion">
+    <span class="eyebrow">09 · Tu espacio</span>
+    <h2>Mis notas de lectura</h2>
+    <p>Escribe aquí tus citas, dudas o ideas. El contenido se guarda automáticamente en este navegador y puedes descargarlo como texto.</p>
+  </div>
+  <textarea id="area-notas" placeholder="Ej.: ¿en qué momento Elizabeth empieza a desconfiar de Wickham?&#10;¿qué diferencia hay entre el orgullo de Darcy y el de Elizabeth?"></textarea>
+  <div class="botones">
+    <button id="descargar">⬇ Descargar notas (.txt)</button>
+    <button id="borrar">Borrar notas</button>
+  </div>
+  <div class="guardado" id="estado-notas"></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Orgullo y prejuicio · guía interactiva.</strong> Resúmenes, definiciones y análisis originales para orientar la lectura de Jane Austen. Respeta la edición y la traducción que utilices.</p>
+    <p><a href="../../index.html">← Volver a la biblioteca</a> · Hecho con HTML, CSS y JavaScript sin dependencias externas.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  /* Tema compartido con la portada */
+  const guardarTema = t => { try{ localStorage.setItem('biblioteca-tema', t); }catch(e){} };
+  let tema = 'claro';
+  try{ tema = localStorage.getItem('biblioteca-tema') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro'); }catch(e){}
+  function aplicarTema(){
+    document.documentElement.dataset.theme = tema === 'oscuro' ? 'dark' : 'light';
+    $('#tema').textContent = tema === 'oscuro' ? '☀ Modo día' : '◐ Modo noche';
+    dibujarEscena();
+  }
+  $('#tema').addEventListener('click', () => { tema = tema === 'oscuro' ? 'claro' : 'oscuro'; guardarTema(tema); aplicarTema(); });
+  $('#imprimir').addEventListener('click', () => print());
+
+  /* Progreso y navegación */
+  const barra = $('#barra-progreso');
+  function actualizarProgreso(){
+    const h = document.documentElement;
+    const total = h.scrollHeight - h.clientHeight;
+    barra.style.width = (total > 0 ? (h.scrollTop / total) * 100 : 0) + '%';
+  }
+  addEventListener('scroll', actualizarProgreso, {passive:true});
+  addEventListener('resize', actualizarProgreso);
+  actualizarProgreso();
+
+  const enlaces = $$('nav.barra a');
+  const observer = new IntersectionObserver(entradas => {
+    entradas.forEach(e => {
+      if(e.isIntersecting){
+        enlaces.forEach(a => a.classList.toggle('activo', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, {rootMargin:'-25% 0px -65% 0px'});
+  $$('main section').forEach(s => observer.observe(s));
+
+  /* Animación: una carta que se escribe sola */
+  const canvas = $('#escena'), ctx = canvas.getContext('2d');
+  const btnAnim = $('#animacion');
+  let enMarcha = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t = 0;
+  aplicarTema();
+  btnAnim.textContent = enMarcha ? '❚❚ Pausar' : '▶ Reanudar';
+  btnAnim.addEventListener('click', () => {
+    enMarcha = !enMarcha;
+    btnAnim.textContent = enMarcha ? '❚❚ Pausar' : '▶ Reanudar';
+    if(enMarcha) requestAnimationFrame(bucle);
+  });
+
+  function colores(){
+    const oscuro = document.documentElement.dataset.theme === 'dark';
+    return oscuro
+      ? {fondo:'#1b1719',papel:'#2b2528',tinta:'#d8c9b9',linea:'#4a3e42',sello:'#d594a0',brillo:'rgba(213,148,160,.16)',oro:'#d4b06f'}
+      : {fondo:'#e9e1d2',papel:'#fffdf8',tinta:'#6b5a4d',linea:'#d8c9b4',sello:'#7a3b47',brillo:'rgba(166,124,61,.14)',oro:'#a67c3d'};
+  }
+  function dibujarEscena(){
+    if(!ctx) return;
+    const c = colores(), W = canvas.width, H = canvas.height;
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle=c.fondo; ctx.fillRect(0,0,W,H);
+
+    // Sombra y papel
+    ctx.save();
+    ctx.shadowColor=c.brillo; ctx.shadowBlur=24; ctx.shadowOffsetY=10;
+    ctx.fillStyle=c.papel; ctx.fillRect(96,62,448,296);
+    ctx.restore();
+    ctx.strokeStyle=c.linea; ctx.lineWidth=2; ctx.strokeRect(96,62,448,296);
+
+    // Líneas que se escriben
+    const fase = (t % 260) / 260;
+    ctx.strokeStyle=c.tinta; ctx.lineWidth=2.2; ctx.lineCap='round';
+    for(let i=0;i<8;i++){
+      const progreso = Math.max(0, Math.min(1, fase*8 - i));
+      if(progreso <= 0) continue;
+      const y=110+i*27;
+      const ancho=(300 - (i%3)*34) * progreso;
+      ctx.beginPath(); ctx.moveTo(132,y); ctx.lineTo(132+ancho,y); ctx.stroke();
+    }
+
+    // Plumilla en la línea activa
+    const activa = Math.min(7, Math.floor(fase*8));
+    const progresoActiva = Math.max(0, Math.min(1, fase*8 - activa));
+    if(fase < 0.99){
+      const y=110+activa*27;
+      const x=132+(300-(activa%3)*34)*progresoActiva;
+      ctx.fillStyle=c.oro;
+      ctx.beginPath(); ctx.moveTo(x,y+2); ctx.lineTo(x+9,y-4); ctx.lineTo(x+5,y+7); ctx.closePath(); ctx.fill();
+    }
+
+    // Sello de cera
+    const pulso = 1 + Math.sin(t*0.04)*0.04;
+    ctx.save(); ctx.translate(474,306); ctx.scale(pulso,pulso);
+    ctx.fillStyle=c.sello;
+    ctx.beginPath(); ctx.arc(0,0,25,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle=c.papel; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(0,0,18,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-7,0); ctx.lineTo(0,-8); ctx.lineTo(7,0); ctx.lineTo(0,8); ctx.closePath(); ctx.stroke();
+    ctx.restore();
+
+    // Destellos dorados
+    for(let i=0;i<3;i++){
+      const a=t*0.02+i*2.1;
+      const dx=474+Math.cos(a)*42, dy=306+Math.sin(a)*42;
+      ctx.fillStyle=c.oro; ctx.beginPath(); ctx.arc(dx,dy,2.4,0,Math.PI*2); ctx.fill();
+    }
+
+    ctx.fillStyle=c.tinta; ctx.font='15px system-ui,sans-serif';
+    ctx.fillText('61 capítulos · una carta cambia la mirada', 24, 32);
+  }
+  function bucle(){
+    if(!enMarcha) return;
+    t += 1;
+    dibujarEscena();
+    requestAnimationFrame(bucle);
+  }
+  if(ctx){ if(enMarcha) requestAnimationFrame(bucle); else dibujarEscena(); }
+  addEventListener('resize', dibujarEscena);
+
+  /* Conceptos */
+  const definiciones = {
+    orgullo:['Orgullo','Idea elevada de la propia posición o del propio criterio. En Darcy se manifiesta como reserva social; en Elizabeth, como confianza en que su juicio sobre los demás es correcto.'],
+    prejuicio:['Prejuicio','Juicio formado antes de tener pruebas suficientes. Elizabeth condena a Darcy a partir del baile y de la versión de Wickham; la carta la obliga a revisar ese juicio.'],
+    matrimonio:['Matrimonio','Institución central de la novela. No es solo una elección afectiva: decide la seguridad económica, el estatus y el futuro de la familia. Austen compara uniones por interés, por conveniencia y por afecto.'],
+    renta:['Renta','Ingreso anual que produce una propiedad. En la novela se mide en libras y sirve para calcular el «partido» que representa un soltero o una familia.'],
+    propiedad:['Propiedad','Conjunto de tierras y bienes, normalmente heredados por línea masculina. Longbourn está vinculado a Collins, por eso las Bennet no pueden heredarlo y necesitan casar a las hijas.'],
+    reputacion:['Reputación','Imagen pública de una persona o familia. La fuga de Lydia con Wickham amenaza con arruinar la de todas las hermanas, aunque no hayan hecho nada.'],
+    primera:['Primera impresión','Opinión inmediata que se forma al conocer a alguien. La novela demuestra que puede ser útil como punto de partida, pero peligrosa si se convierte en certeza.'],
+    ironia:['Ironía','Modo de decir algo dejando entender lo contrario, o de mostrar una contradicción sin corregirla abiertamente. Es la herramienta con la que Austen critica las convenciones sociales.'],
+    carta:['Carta','Forma de comunicación que revela lo que las conversaciones ocultan. La carta de Darcy, las de Jane y la de la señora Gardiner hacen avanzar la trama y corrigen malentendidos.'],
+    baile:['Baile','Ritual social donde se muestran las alianzas, los deseos y las jerarquías. El baile de Meryton presenta a los personajes; el de Netherfield mide sus tensiones.']
+  };
+  $$('#chips .chip').forEach(chip => chip.addEventListener('click', () => {
+    $$('#chips .chip').forEach(c => c.classList.remove('activo'));
+    chip.classList.add('activo');
+    const d = definiciones[chip.dataset.k];
+    $('#definicion').innerHTML = '<h3>' + d[0] + '</h3><p>' + d[1] + '</p>';
+  }));
+
+  /* Progreso de lectura */
+  const checks = $$('.cap-check');
+  const checkGeneral = $('#check-general');
+  const clave = 'orgullo-leidos';
+  let leidos = {};
+  try{ leidos = JSON.parse(localStorage.getItem(clave) || '{}'); }catch(e){ leidos = {}; }
+  function sincronizar(){
+    checks.forEach(c => c.checked = !!leidos[c.value]);
+    checkGeneral.checked = !!leidos.general;
+    const n = Object.values(leidos).filter(Boolean).length;
+    $('#progreso-leido').textContent = 'Progreso: ' + n + ' de 6 apartados';
+  }
+  function guardarProgreso(){
+    leidos = {};
+    checks.forEach(c => { if(c.checked) leidos[c.value] = true; });
+    if(checkGeneral.checked) leidos.general = true;
+    try{ localStorage.setItem(clave, JSON.stringify(leidos)); }catch(e){}
+    sincronizar();
+  }
+  checks.forEach(c => c.addEventListener('change', guardarProgreso));
+  checkGeneral.addEventListener('change', guardarProgreso);
+  sincronizar();
+
+  /* Notas personales */
+  const area = $('#area-notas'), estado = $('#estado-notas');
+  try{ area.value = localStorage.getItem('orgullo-notas') || ''; }catch(e){}
+  let temporizador;
+  area.addEventListener('input', () => {
+    clearTimeout(temporizador);
+    estado.textContent = 'Escribiendo…';
+    temporizador = setTimeout(() => {
+      try{ localStorage.setItem('orgullo-notas', area.value); estado.textContent = 'Guardado ✔'; }
+      catch(e){ estado.textContent = 'No se pudo guardar en este navegador.'; }
+    }, 400);
+  });
+  $('#descargar').addEventListener('click', () => {
+    const blob = new Blob([area.value], {type:'text/plain;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'mis-notas-orgullo-y-prejuicio.txt';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  $('#borrar').addEventListener('click', () => {
+    if(!confirm('¿Borrar todas las notas guardadas?')) return;
+    area.value = '';
+    try{ localStorage.removeItem('orgullo-notas'); }catch(e){}
+    estado.textContent = 'Notas borradas.';
+  });
+})();
+</script>
+</body>
+</html>
