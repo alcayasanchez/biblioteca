@@ -458,5 +458,23 @@ window.CATALOGO = [
     pdfLabel: "Abrir PDF ↗",
     pdfNota: "Castellano · 305 páginas · edición sin traductor identificado; difusión autorizada en esta biblioteca",
     destacado: true
+  },
+  {
+    id: "el-nino-con-el-pijama-de-rayas",
+    titulo: "El niño con el pijama de rayas",
+    autor: "John Boyne",
+    anio: "2006",
+    genero: "Novela",
+    tipo: "Guía interactiva",
+    descripcion: "Los 20 capítulos, los personajes, los temas de inocencia y deshumanización, el contexto histórico y notas personales.",
+    resumen: "Bruno, un niño alemán de nueve años, se muda con su familia cerca de Auschwitz y conoce a Shmuel, un niño judío al otro lado de la alambrada. Su amistad, contada desde una mirada ingenua, revela la crueldad del mundo adulto y el horror que Bruno no sabe nombrar.",
+    etiquetas: ["Ficción histórica", "Holocausto", "Autorizada"],
+    portada: "🔲",
+    color: ["#55616f", "#8a6a45"],
+    ruta: "libros/el-nino-con-el-pijama-de-rayas/index.html",
+    pdf: "libros/el-nino-con-el-pijama-de-rayas/el_nino_con_el_pijama_de_rayas.pdf",
+    pdfLabel: "Abrir PDF ↗",
+    pdfNota: "Castellano · 109 páginas · edición sin traductor identificado; difusión autorizada en esta biblioteca",
+    destacado: true
   }
 ];
